@@ -69,6 +69,8 @@
 <section class="desc markdown">
   <p>Notifier for prescriptions redeemed events.</p>
 <p>Emits prescription data when prescriptions are successfully redeemed.</p>
+<p>On iOS, with <a href="../../sdk/IaCardLinkFinishAction.html">IaCardLinkFinishAction.uploadPrescriptions</a> the SDK adds the prescriptions to the cart itself.
+They're reported here too, in the same JSON format but without each prescription's <code>token</code>.</p>
 <p>Usage:</p>
 <pre class="language-dart"><code class="language-dart">prescriptionsRedeemedListener.stream.listen((prescriptions) {
   // Process redeemed prescriptions

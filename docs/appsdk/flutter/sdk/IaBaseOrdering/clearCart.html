@@ -54,7 +54,7 @@
 
     <section class="multi-line-signature">
       
-<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
 <span class="name ">clearCart</span>(<wbr>)
 
       
@@ -63,6 +63,8 @@
     
 <section class="desc markdown">
   <p>Resets the state of user cart, clearing any added products or prescriptions.</p>
+<p>On Android, call it after <code>IaSdk.initialize</code>; before that the call fails. There it completes once clearing has
+started, and a failure while clearing isn't reported.</p>
 </section>
 
 

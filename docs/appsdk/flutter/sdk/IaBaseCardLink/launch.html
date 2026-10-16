@@ -54,7 +54,7 @@
 
     <section class="multi-line-signature">
       
-<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
 <span class="name ">launch</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="launch-param-sdkApiKey"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">sdkApiKey</span>, </span></li>
 <li><span class="parameter" id="launch-param-flowType"><span>required</span> <span class="type-annotation"><a href="../../sdk/IaCardLinkFlowType.html">IaCardLinkFlowType</a></span> <span class="parameter-name">flowType</span>, </span></li>
 <li><span class="parameter" id="launch-param-pharmacyId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">pharmacyId</span>, </span></li>
@@ -71,6 +71,9 @@
 <li><span class="parameter" id="launch-param-environment"><span class="type-annotation"><a href="../../sdk/IaCardLinkEnvironment.html">IaCardLinkEnvironment</a>?</span> <span class="parameter-name">environment</span>, </span></li>
 <li><span class="parameter" id="launch-param-saveCardEnabled"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">saveCardEnabled</span>, </span></li>
 <li><span class="parameter" id="launch-param-appId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">appId</span>, </span></li>
+<li><span class="parameter" id="launch-param-coreAppLogFileURL"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">coreAppLogFileURL</span>, </span></li>
+<li><span class="parameter" id="launch-param-supportsLiquidGlass"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">supportsLiquidGlass</span>, </span></li>
+<li><span class="parameter" id="launch-param-illustrationColor"><span class="type-annotation"><a href="../../sdk/IaCardLinkIllustrationColor.html">IaCardLinkIllustrationColor</a>?</span> <span class="parameter-name">illustrationColor</span>, </span></li>
 </ol>})
 
       
@@ -92,11 +95,26 @@
 <li><code>primaryColor</code>: Optional primary UI color (as integer ARGB value).</li>
 <li><code>buttonsColor</code>: Optional buttons UI color (as integer ARGB value).</li>
 <li><code>textLinkColor</code>: Optional text link UI color (as integer ARGB value).</li>
-<li><code>bottomNavigationColor</code>: Optional bottom navigation UI color (as integer ARGB value).</li>
-<li><code>environment</code>: Optional SDK environment (defaults to production).</li>
-<li><code>saveCardEnabled</code>: Optional flag to enable card saving (defaults to false).</li>
-<li><code>finishAction</code>: Determines what happens with prescriptions after NFC scanning.</li>
-<li><code>appId</code>: Optional application ID (maps to <code>applicationId</code> on Android and <code>appID</code> on iOS).</li>
+<li><code>bottomNavigationColor</code>: Optional bottom navigation UI color (as integer ARGB value).
+On iOS CardLink uses the SDK-wide color palette. Passing any of these colors replaces it until CardLink
+closes, with SDK defaults for the palette colors not passed. Without colors the palette stays unchanged.</li>
+<li><code>environment</code>: Optional CardLink environment. When <code>null</code>, the environment <code>IaSdk</code> was initialized with
+is used. On iOS, passing it also switches the environment of the whole SDK.</li>
+<li><code>saveCardEnabled</code>: Optional flag to enable card saving (defaults to true).</li>
+<li><code>finishAction</code>: Determines what happens with prescriptions after NFC scanning. Only used on iOS, where
+<a href="../../sdk/IaCardLinkFinishAction.html">IaCardLinkFinishAction.uploadPrescriptions</a> needs the Ordering module, an API key entitled to ordering, and
+the SDK's prerequisites to have run in the current app session. On Android
+the prescriptions are always only reported through <a href="../../sdk/IaBaseCardLink/prescriptionsRedeemedListener.html">prescriptionsRedeemedListener</a>, as with
+<a href="../../sdk/IaCardLinkFinishAction.html">IaCardLinkFinishAction.sendRawPrescriptions</a>; they aren't added to the cart.</li>
+<li><code>appId</code>: Optional application ID (maps to <code>applicationId</code> on Android and to the SDK-wide
+<code>IASDK.configuration.appStoreID</code> on iOS).</li>
+<li><code>coreAppLogFileURL</code>: Optional file path (not a URL) to the host app's log file, which users can attach to
+problem reports. It replaces the host log file set with <code>IaSdkConfiguration.hostAppLogFilePath</code> or
+<a href="../../sdk/IaBaseCardLink/setHostAppLogFilePath.html">setHostAppLogFilePath</a>, on iOS for the problem reports of all SDK screens, and stays set after CardLink
+closes.</li>
+<li><code>supportsLiquidGlass</code>: Optional flag to enable Liquid Glass UI style. Only used on iOS, where it also changes
+the setting for all SDK screens. When <code>null</code>, the setting from <code>IaSdk.initialize</code> is kept.</li>
+<li><code>illustrationColor</code>: Optional color of the CardLink illustrations (defaults to red). Only used on Android.</li>
 </ul>
 </section>
 
@@ -121,6 +139,9 @@
   IaCardLinkEnvironment? environment,
   bool? saveCardEnabled,
   String? appId,
+  String? coreAppLogFileURL,
+  bool? supportsLiquidGlass,
+  IaCardLinkIllustrationColor? illustrationColor,
 });</code></pre>
 </section>
 

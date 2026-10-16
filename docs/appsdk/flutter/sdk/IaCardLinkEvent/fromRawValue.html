@@ -84,6 +84,8 @@
       return IaCardLinkEvent.openTermsAndConditions;
     case &#39;cardSaved&#39;:
       return IaCardLinkEvent.cardSaved;
+    case &#39;cardLinkResult&#39;:
+      return IaCardLinkEvent.finished;
     default:
       throw ArgumentError(&#39;Unknown CardLink event: $rawValue&#39;);
   }

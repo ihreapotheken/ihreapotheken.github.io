@@ -54,7 +54,7 @@
 
     <section class="multi-line-signature">
       
-<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
 <span class="name ">cleanCache</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="cleanCache-param-initialization"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">initialization</span> = <span class="default-value">false</span>, </span></li>
 <li><span class="parameter" id="cleanCache-param-prerequisites"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">prerequisites</span> = <span class="default-value">false</span>, </span></li>
 </ol>})
@@ -65,6 +65,7 @@
     
 <section class="desc markdown">
   <p>Clears cached SDK data for initialization and/or prerequisites.</p>
+<p>With <code>initialization</code>, the SDK is uninitialized afterwards, and the next <a href="../../sdk/IaSdk/initialize.html">initialize</a> call initializes it again.</p>
 <p>Note: Only supported on iOS.</p>
 </section>
 
@@ -80,7 +81,11 @@
     initialization: initialization,
     prerequisites: prerequisites,
   );
-  return await _Methods.cleanCache.invoke(arguments);
+  await _Methods.cleanCache.invoke(arguments);
+  if (initialization) {
+    &#47;&#47; The SDK is uninitialized again, so the next [initialize] call has to run.
+    _initialized = false;
+  }
 }</code></pre>
 </section>
 

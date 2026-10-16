@@ -55,6 +55,13 @@
     
 <section class="desc markdown">
   <p>Main entrypoint for the ia.de AppSDK services and features.</p>
+<p>Methods documented as "Only supported on iOS" or "Only supported on Android" throw a
+<code>MissingPluginException</code> on the other platform. Callbacks and streams with such a note never fire there.</p>
+<p>Failed calls throw a <a href="https://api.flutter.dev/flutter/services/PlatformException-class.html">PlatformException</a>. Its code is <code>ARG_ERROR</code> for invalid arguments, and otherwise names the
+method, for example <code>CLEAR_CART_ERROR</code> for <code>clearCart</code>. On Android, calls that need an initialized SDK fail with
+<code>SDK_NOT_INITIALIZED</code> before <a href="../sdk/IaSdk/initialize.html">initialize</a>, and <code>transferPrescriptions</code> and <a href="../sdk/IaSdk/launchPrerequisiteFlow.html">launchPrerequisiteFlow</a> fail with
+<code>NO_ACTIVITY</code> without an attached activity. Other screens then open in a new task. CardLink has its own codes, see
+<code>IaBaseCardLink</code>.</p>
 </section>
 
 
@@ -66,6 +73,18 @@
       id="instance-properties">
     <h2>Properties</h2>
     <dl class="properties">
+        <dt id="analyticsEventListener" class="property">
+  <span class="name"><a href="../sdk/IaSdk/analyticsEventListener.html">analyticsEventListener</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/StreamController-class.html">StreamController</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../sdk/IaSdkAnalyticsEvent-class.html">IaSdkAnalyticsEvent</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Notifier object informing the client integration of analytics events tracked by the SDK.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="cardLink" class="property">
   <span class="name"><a href="../sdk/IaSdk/cardLink.html">cardLink</a></span>
   <span class="signature">&#8594; <a href="../sdk/IaBaseCardLink-class.html">IaBaseCardLink</a></span>
@@ -90,6 +109,30 @@
 
 </dd>
 
+        <dt id="initializationStateListener" class="property">
+  <span class="name"><a href="../sdk/IaSdk/initializationStateListener.html">initializationStateListener</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/StreamController-class.html">StreamController</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../sdk/IaSdkInitializationState.html">IaSdkInitializationState</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Notifier object informing the client integration of SDK initialization state changes.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="logMessageListener" class="property">
+  <span class="name"><a href="../sdk/IaSdk/logMessageListener.html">logMessageListener</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/StreamController-class.html">StreamController</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../sdk/IaSdkLogMessage-class.html">IaSdkLogMessage</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Notifier object informing the client integration of messages the SDK logs, for debugging an integration.
+  <div class="features"><span class="feature">late</span><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="onApofinderDidChangePharmacy" class="property">
   <span class="name"><a href="../sdk/IaSdk/onApofinderDidChangePharmacy.html">onApofinderDidChangePharmacy</a></span>
   <span class="signature">&#8596; void Function<span class="signature">({<span class="parameter" id="param-isFromPrerequisites"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isFromPrerequisites</span>, </span><span class="parameter" id="param-pharmacyId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">pharmacyId</span></span>})</span>?</span>
@@ -102,9 +145,22 @@
 
 </dd>
 
+        <dt id="onSdkBackAction" class="property">
+  <span class="name"><a href="../sdk/IaSdk/onSdkBackAction.html">onSdkBackAction</a></span>
+  <span class="signature">&#8596; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span> Function<span class="signature">()</span>?</span>
+  
+
+</dt>
+<dd>
+  Called before an SDK screen opened from the host app closes, for example with the system back action or the
+SDK's own close buttons.
+  <div class="features"><span class="feature">getter/setter pair</span></div>
+
+</dd>
+
         <dt id="onSdkWillNavigateToTarget" class="property">
   <span class="name"><a href="../sdk/IaSdk/onSdkWillNavigateToTarget.html">onSdkWillNavigateToTarget</a></span>
-  <span class="signature">&#8596; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span> Function<span class="signature">(<span class="parameter" id="param-navigationTarget"><span class="type-annotation"><a href="../sdk/IaSdkNavigationTarget.html">IaSdkNavigationTarget</a></span> <span class="parameter-name">navigationTarget</span></span>)</span>?</span>
+  <span class="signature">&#8596; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span> Function<span class="signature">(<span class="parameter" id="param-navigationTarget"><span class="type-annotation"><a href="../sdk/IaSdkNavigationTarget.html">IaSdkNavigationTarget</a></span> <span class="parameter-name">navigationTarget</span></span>)</span>?</span>
   
 
 </dt>
@@ -185,7 +241,7 @@
     <dl class="callables">
         <dt id="cleanCache" class="callable">
   <span class="name"><a href="../sdk/IaSdk/cleanCache.html">cleanCache</a></span><span class="signature">(<wbr>{<span class="parameter" id="cleanCache-param-initialization"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">initialization</span> = <span class="default-value">false</span>, </span><span class="parameter" id="cleanCache-param-prerequisites"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">prerequisites</span> = <span class="default-value">false</span></span>})
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   </span>
   
 
@@ -196,48 +252,114 @@
 
 </dd>
 
-        <dt id="deleteUser" class="callable">
-  <span class="name"><a href="../sdk/IaSdk/deleteUser.html">deleteUser</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+        <dt id="clearUserBillingAddress" class="callable">
+  <span class="name"><a href="../sdk/IaSdk/clearUserBillingAddress.html">clearUserBillingAddress</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   </span>
   
 
 </dt>
 <dd>
-  Deletes the user account from the SDK.
+  Removes the billing address set with <a href="../sdk/IaSdk/setUserBillingAddress.html">setUserBillingAddress</a>.
+  
+
+</dd>
+
+        <dt id="clearUserDeliveryAddress" class="callable">
+  <span class="name"><a href="../sdk/IaSdk/clearUserDeliveryAddress.html">clearUserDeliveryAddress</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Removes the delivery address set with <a href="../sdk/IaSdk/setUserDeliveryAddress.html">setUserDeliveryAddress</a>.
+  
+
+</dd>
+
+        <dt id="deleteUser" class="callable">
+  <span class="name"><a href="../sdk/IaSdk/deleteUser.html">deleteUser</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Deletes the user data the SDK stores on the device: the guest and registered user with their name, email,
+phone number and addresses.
+  
+
+</dd>
+
+        <dt id="exportLogs" class="callable">
+  <span class="name"><a href="../sdk/IaSdk/exportLogs.html">exportLogs</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Writes the SDK's logs to a file and returns its path. Fails when the logs can't be exported.
   
 
 </dd>
 
         <dt id="finishAllActivities" class="callable">
   <span class="name"><a href="../sdk/IaSdk/finishAllActivities.html">finishAllActivities</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   </span>
   
 
 </dt>
 <dd>
-  Closes any overlaying ia.de screen contents.
+  Closes the ia.de screens shown on top of the app, including screens the SDK opened from them.
   
 
 </dd>
 
         <dt id="getEnvironment" class="callable">
   <span class="name"><a href="../sdk/IaSdk/getEnvironment.html">getEnvironment</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../sdk/IaSdkConfigurationServerEnvironment.html">IaSdkConfigurationServerEnvironment</a>?</span>&gt;</span></span>
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../sdk/IaSdkConfigurationServerEnvironment.html">IaSdkConfigurationServerEnvironment</a></span>&gt;</span></span>
   </span>
   
 
 </dt>
 <dd>
-  Returns the current server environment.
+  Returns the current server environment. Before <a href="../sdk/IaSdk/initialize.html">initialize</a> it's the SDK's default, production.
+  
+
+</dd>
+
+        <dt id="getInitializationState" class="callable">
+  <span class="name"><a href="../sdk/IaSdk/getInitializationState.html">getInitializationState</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../sdk/IaSdkInitializationState.html">IaSdkInitializationState</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns the current initialization state, see also <a href="../sdk/IaSdk/initializationStateListener.html">initializationStateListener</a>.
+  
+
+</dd>
+
+        <dt id="getUserId" class="callable">
+  <span class="name"><a href="../sdk/IaSdk/getUserId.html">getUserId</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns the SDK's identifier for the current user, for example to include in support requests.
   
 
 </dd>
 
         <dt id="initialize" class="callable">
   <span class="name"><a href="../sdk/IaSdk/initialize.html">initialize</a></span><span class="signature">(<wbr>{<span class="parameter" id="initialize-param-config"><span>required</span> <span class="type-annotation"><a href="../sdk/IaSdkConfiguration-class.html">IaSdkConfiguration</a></span> <span class="parameter-name">config</span></span>})
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   </span>
   
 
@@ -250,7 +372,7 @@
 
         <dt id="isInitialized" class="callable">
   <span class="name"><a href="../sdk/IaSdk/isInitialized.html">isInitialized</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span>
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span>
   </span>
   
 
@@ -261,9 +383,50 @@
 
 </dd>
 
+        <dt id="isPrerequisiteFlowCompleted" class="callable">
+  <span class="name"><a href="../sdk/IaSdk/isPrerequisiteFlowCompleted.html">isPrerequisiteFlowCompleted</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns <code>true</code> if the user has completed the prerequisites flow (legal documents, onboarding) and a valid
+pharmacy is selected, unless <a href="../sdk/IaPrerequisitesConfiguration/runApofinderIfNeeded.html">IaPrerequisitesConfiguration.runApofinderIfNeeded</a> is <code>false</code>.
+  
+
+</dd>
+
+        <dt id="launchApofinder" class="callable">
+  <span class="name"><a href="../sdk/IaSdk/launchApofinder.html">launchApofinder</a></span><span class="signature">(<wbr>{<span class="parameter" id="launchApofinder-param-isCancellable"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isCancellable</span> = <span class="default-value">true</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Launches the Apofinder (pharmacy finder) screen on top of the navigation stack.
+  
+
+</dd>
+
+        <dt id="launchPrerequisiteFlow" class="callable">
+  <span class="name"><a href="../sdk/IaSdk/launchPrerequisiteFlow.html">launchPrerequisiteFlow</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../sdk/IaSdkPrerequisitesResult-class.html">IaSdkPrerequisitesResult</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Runs the prerequisites flow (legal documents, onboarding, pharmacy selection) on top of the navigation stack, and
+returns its result once the user finished or cancelled it.
+  
+
+</dd>
+
         <dt id="launchStartRoute" class="callable">
   <span class="name"><a href="../sdk/IaSdk/launchStartRoute.html">launchStartRoute</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   </span>
   
 
@@ -274,9 +437,22 @@
 
 </dd>
 
+        <dt id="legacySetupAsCoreApp" class="callable">
+  <span class="name"><a href="../sdk/IaSdk/legacySetupAsCoreApp.html">legacySetupAsCoreApp</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Legacy setup required when the host app is the Core app.
+  
+
+</dd>
+
         <dt id="logout" class="callable">
   <span class="name"><a href="../sdk/IaSdk/logout.html">logout</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   </span>
   
 
@@ -300,9 +476,22 @@
 
 </dd>
 
+        <dt id="presentLogs" class="callable">
+  <span class="name"><a href="../sdk/IaSdk/presentLogs.html">presentLogs</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Presents the SDK's log viewer, for debugging an integration.
+  
+
+</dd>
+
         <dt id="register" class="callable">
   <span class="name"><a href="../sdk/IaSdk/register.html">register</a></span><span class="signature">(<wbr>{<span class="parameter" id="register-param-modules"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../sdk/IaBase-class.html">IaBase</a></span>&gt;</span></span> <span class="parameter-name">modules</span></span>})
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   </span>
   
 
@@ -313,15 +502,133 @@
 
 </dd>
 
+        <dt id="removeAllCachedResponses" class="callable">
+  <span class="name"><a href="../sdk/IaSdk/removeAllCachedResponses.html">removeAllCachedResponses</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Removes the SDK's cached image responses, for testing an integration with fresh images.
+  
+
+</dd>
+
+        <dt id="resetLegalDisclaimer" class="callable">
+  <span class="name"><a href="../sdk/IaSdk/resetLegalDisclaimer.html">resetLegalDisclaimer</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Resets only the accepted legal documents, so the user is asked to accept them again.
+  
+
+</dd>
+
+        <dt id="resetPrerequisites" class="callable">
+  <span class="name"><a href="../sdk/IaSdk/resetPrerequisites.html">resetPrerequisites</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Resets the prerequisites state, so the SDK runs the prerequisites flow
+(legal documents, onboarding, pharmacy selection) again the next time it's required.
+  
+
+</dd>
+
+        <dt id="setAnalyticsConsent" class="callable">
+  <span class="name"><a href="../sdk/IaSdk/setAnalyticsConsent.html">setAnalyticsConsent</a></span><span class="signature">(<wbr>{<span class="parameter" id="setAnalyticsConsent-param-consent"><span>required</span> <span class="type-annotation"><a href="../sdk/IaSdkAnalyticsConsent.html">IaSdkAnalyticsConsent</a></span> <span class="parameter-name">consent</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Sets the user's consent for the SDK's analytics tracking.
+  
+
+</dd>
+
         <dt id="setGuestUserData" class="callable">
-  <span class="name"><a href="../sdk/IaSdk/setGuestUserData.html">setGuestUserData</a></span><span class="signature">(<wbr>{<span class="parameter" id="setGuestUserData-param-salutation"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">salutation</span>, </span><span class="parameter" id="setGuestUserData-param-firstName"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">firstName</span>, </span><span class="parameter" id="setGuestUserData-param-lastName"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">lastName</span>, </span><span class="parameter" id="setGuestUserData-param-email"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">email</span>, </span><span class="parameter" id="setGuestUserData-param-phoneNumberCountryCode"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">phoneNumberCountryCode</span>, </span><span class="parameter" id="setGuestUserData-param-phoneNumberWithoutCountryCode"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">phoneNumberWithoutCountryCode</span></span>})
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  <span class="name"><a href="../sdk/IaSdk/setGuestUserData.html">setGuestUserData</a></span><span class="signature">(<wbr>{<span class="parameter" id="setGuestUserData-param-salutation"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">salutation</span>, </span><span class="parameter" id="setGuestUserData-param-firstName"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">firstName</span>, </span><span class="parameter" id="setGuestUserData-param-lastName"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">lastName</span>, </span><span class="parameter" id="setGuestUserData-param-email"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">email</span>, </span><span class="parameter" id="setGuestUserData-param-phoneNumberCountryCode"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">phoneNumberCountryCode</span>, </span><span class="parameter" id="setGuestUserData-param-phoneNumberWithoutCountryCode"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">phoneNumberWithoutCountryCode</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   </span>
   
 
 </dt>
 <dd>
   Forwards the client personal information to the ia.de library for checkout purposes.
+  
+
+</dd>
+
+        <dt id="setHapticFeedbackEnabled" class="callable">
+  <span class="name"><a href="../sdk/IaSdk/setHapticFeedbackEnabled.html">setHapticFeedbackEnabled</a></span><span class="signature">(<wbr>{<span class="parameter" id="setHapticFeedbackEnabled-param-isEnabled"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isEnabled</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Turns haptic feedback in SDK screens on or off.
+  
+
+</dd>
+
+        <dt id="setIsOnboardingShown" class="callable">
+  <span class="name"><a href="../sdk/IaSdk/setIsOnboardingShown.html">setIsOnboardingShown</a></span><span class="signature">(<wbr>{<span class="parameter" id="setIsOnboardingShown-param-isOnboardingShown"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isOnboardingShown</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Marks the onboarding as shown or not shown, which decides whether the prerequisites flow shows it.
+  
+
+</dd>
+
+        <dt id="setShouldShowMascotIllustrations" class="callable">
+  <span class="name"><a href="../sdk/IaSdk/setShouldShowMascotIllustrations.html">setShouldShowMascotIllustrations</a></span><span class="signature">(<wbr>{<span class="parameter" id="setShouldShowMascotIllustrations-param-shouldShowMascotIllustrations"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">shouldShowMascotIllustrations</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Toggles the Pharmi mascot illustrations at runtime.
+  
+
+</dd>
+
+        <dt id="setUserBillingAddress" class="callable">
+  <span class="name"><a href="../sdk/IaSdk/setUserBillingAddress.html">setUserBillingAddress</a></span><span class="signature">(<wbr>{<span class="parameter" id="setUserBillingAddress-param-firstName"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">firstName</span>, </span><span class="parameter" id="setUserBillingAddress-param-lastName"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">lastName</span>, </span><span class="parameter" id="setUserBillingAddress-param-additionalInfo"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">additionalInfo</span>, </span><span class="parameter" id="setUserBillingAddress-param-street"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">street</span>, </span><span class="parameter" id="setUserBillingAddress-param-houseNumber"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">houseNumber</span>, </span><span class="parameter" id="setUserBillingAddress-param-zipCode"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">zipCode</span>, </span><span class="parameter" id="setUserBillingAddress-param-city"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">city</span>, </span><span class="parameter" id="setUserBillingAddress-param-salutation"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">salutation</span>, </span><span class="parameter" id="setUserBillingAddress-param-phoneNumberCountryCode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">phoneNumberCountryCode</span>, </span><span class="parameter" id="setUserBillingAddress-param-phoneNumberWithoutCountryCode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">phoneNumberWithoutCountryCode</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Sets the user's billing address, used to pre-fill the checkout flow.
+  
+
+</dd>
+
+        <dt id="setUserDeliveryAddress" class="callable">
+  <span class="name"><a href="../sdk/IaSdk/setUserDeliveryAddress.html">setUserDeliveryAddress</a></span><span class="signature">(<wbr>{<span class="parameter" id="setUserDeliveryAddress-param-firstName"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">firstName</span>, </span><span class="parameter" id="setUserDeliveryAddress-param-lastName"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">lastName</span>, </span><span class="parameter" id="setUserDeliveryAddress-param-additionalInfo"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">additionalInfo</span>, </span><span class="parameter" id="setUserDeliveryAddress-param-street"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">street</span>, </span><span class="parameter" id="setUserDeliveryAddress-param-houseNumber"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">houseNumber</span>, </span><span class="parameter" id="setUserDeliveryAddress-param-zipCode"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">zipCode</span>, </span><span class="parameter" id="setUserDeliveryAddress-param-city"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">city</span>, </span><span class="parameter" id="setUserDeliveryAddress-param-salutation"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">salutation</span>, </span><span class="parameter" id="setUserDeliveryAddress-param-phoneNumberCountryCode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">phoneNumberCountryCode</span>, </span><span class="parameter" id="setUserDeliveryAddress-param-phoneNumberWithoutCountryCode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">phoneNumberWithoutCountryCode</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Sets the user's delivery address, used to pre-fill the checkout flow.
   
 
 </dd>
@@ -341,7 +648,7 @@
 
         <dt id="transferSDKv1UserData" class="callable">
   <span class="name"><a href="../sdk/IaSdk/transferSDKv1UserData.html">transferSDKv1UserData</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   </span>
   
 

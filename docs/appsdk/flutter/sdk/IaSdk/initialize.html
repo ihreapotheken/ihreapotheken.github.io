@@ -54,7 +54,7 @@
 
     <section class="multi-line-signature">
       
-<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
 <span class="name ">initialize</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="initialize-param-config"><span>required</span> <span class="type-annotation"><a href="../../sdk/IaSdkConfiguration-class.html">IaSdkConfiguration</a></span> <span class="parameter-name">config</span>, </span></li>
 </ol>})
 
@@ -64,6 +64,15 @@
     
 <section class="desc markdown">
   <p>Allocates the resources required for the AppSDK usage.</p>
+<p>Only the first successful call has an effect; later calls return without applying their <code>config</code>, and a call
+made while another one runs completes with it.</p>
+<p>An empty <a href="../../sdk/IaSdkConfiguration/accessKey.html">IaSdkConfiguration.accessKey</a> or <a href="../../sdk/IaSdkConfiguration/clientId.html">IaSdkConfiguration.clientId</a> fails with <code>ARG_ERROR</code> before the SDK
+starts initializing.</p>
+<p>On iOS, open SDK screens and show inline components after it completed. A screen launched while it runs opens
+once it's done, but a screen or component shown before it starts keeps loading.</p>
+<p>On Android a failed initialization can't be retried: the SDK keeps its error state, so later calls fail too
+until the app restarts. On iOS a later call initializes the SDK again; while an SDK screen runs the
+initialization and prerequisites itself, the call waits until they're done.</p>
 </section>
 
 
@@ -73,12 +82,17 @@
   <pre class="language-dart"><code class="language-dart">Future&lt;void&gt; initialize({
   required IaSdkConfiguration config,
 }) async {
-  if (!_initialized) {
-    final arguments = _RequestModelInitConfig.fromConfig(config);
-    return await _Methods.initialize.invoke(arguments).then((value) {
-      _initialized = true;
-      return value;
-    });
+  if (_initialized) return;
+  &#47;&#47; A call made while another one runs waits for it instead of initializing again. The running call is set before
+  &#47;&#47; anything is awaited, so a call or a register made meanwhile sees it.
+  final pendingInitialization = _pendingInitialization;
+  if (pendingInitialization != null) return pendingInitialization;
+  final initialization = _initialize(config);
+  _pendingInitialization = initialization;
+  try {
+    await initialization;
+  } finally {
+    _pendingInitialization = null;
   }
 }</code></pre>
 </section>

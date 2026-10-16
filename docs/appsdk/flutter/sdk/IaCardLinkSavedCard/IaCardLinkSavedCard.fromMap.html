@@ -69,7 +69,10 @@
   <pre class="language-dart"><code class="language-dart">factory IaCardLinkSavedCard.fromMap(Map&lt;String, dynamic&gt; map) {
   return IaCardLinkSavedCard(
     name: map[&#39;name&#39;] as String,
-    canCode: map[&#39;canCode&#39;] as String?,
+    &#47;&#47; Native card JSON calls the CAN code &quot;canNumber&quot;.
+    canCode: (map[&#39;canCode&#39;] ?? map[&#39;canNumber&#39;]) as String?,
+    id: map[&#39;id&#39;] as String?,
+    phoneNumber: map[&#39;phoneNumber&#39;] as String?,
   );
 }</code></pre>
 </section>

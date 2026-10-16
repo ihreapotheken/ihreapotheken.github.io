@@ -54,7 +54,7 @@
 
     <section class="multi-line-signature">
       
-<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">T?</span>&gt;</span></span>
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">T?</span>&gt;</span></span>
 <span class="name ">invoke</span>&lt;<wbr><span class="type-parameter">T</span>&gt;(<wbr>[<ol class="parameter-list single-line"> <li><span class="parameter" id="invoke-param-args"><span class="type-annotation">dynamic</span> <span class="parameter-name">args</span></span></li>
 </ol>])
 
@@ -77,6 +77,7 @@
   if (args is IaBaseRequest) {
     args = args.toSupportedType();
   }
+  IaBaseCallbacks._ensureSharedChannelHandler();
   return await channel.invokeMethod(methodId, args);
 }</code></pre>
 </section>

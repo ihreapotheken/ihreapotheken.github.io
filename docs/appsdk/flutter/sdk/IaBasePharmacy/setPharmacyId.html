@@ -54,7 +54,7 @@
 
     <section class="multi-line-signature">
       
-<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
 <span class="name ">setPharmacyId</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="setPharmacyId-param-pharmacyId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">pharmacyId</span></span></li>
 </ol>)
 
@@ -64,6 +64,8 @@
     
 <section class="desc markdown">
   <p>Specifies a pharmacy identifier to be loaded into the AppSDK module for user interaction.</p>
+<p><code>pharmacyId</code> is the numeric pharmacy identifier, for example <code>"1234"</code>. Both platforms reject other values.</p>
+<p>Call it after <code>IaSdk.initialize</code>; before that the call fails, on Android with <code>SDK_NOT_INITIALIZED</code>.</p>
 </section>
 
 

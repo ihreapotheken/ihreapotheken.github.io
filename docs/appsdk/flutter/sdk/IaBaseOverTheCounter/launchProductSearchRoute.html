@@ -54,8 +54,9 @@
 
     <section class="multi-line-signature">
       
-<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
-<span class="name ">launchProductSearchRoute</span>(<wbr>)
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+<span class="name ">launchProductSearchRoute</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="launchProductSearchRoute-param-focusesOnAppear"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">focusesOnAppear</span>, </span></li>
+</ol>})
 
       
 
@@ -63,13 +64,17 @@
     
 <section class="desc markdown">
   <p>Launches the product search screen experience on top of the navigation stack.</p>
+<p><code>focusesOnAppear</code> decides whether the search field is focused when the screen opens, <code>null</code> keeps the SDK default.
+It's only used on iOS.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">Future&lt;void&gt; launchProductSearchRoute();</code></pre>
+  <pre class="language-dart"><code class="language-dart">Future&lt;void&gt; launchProductSearchRoute({
+  bool? focusesOnAppear,
+});</code></pre>
 </section>
 
 

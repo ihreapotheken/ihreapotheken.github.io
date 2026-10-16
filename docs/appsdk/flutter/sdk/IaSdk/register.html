@@ -54,7 +54,7 @@
 
     <section class="multi-line-signature">
       
-<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
 <span class="name ">register</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="register-param-modules"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../sdk/IaBase-class.html">IaBase</a></span>&gt;</span></span> <span class="parameter-name">modules</span>, </span></li>
 </ol>})
 
@@ -73,6 +73,11 @@ and are available after registering with the following <a href="../../sdk/IaSdk/
 <li><a href="../../sdk/IaSdk/pharmacy.html">pharmacy</a></li>
 <li><a href="../../sdk/IaSdk/prescription.html">prescription</a></li>
 </ul>
+<p>Pass all modules in one call, before <a href="../../sdk/IaSdk/initialize.html">initialize</a>: the Android SDK only starts the modules registered before it
+initializes, so a call after <a href="../../sdk/IaSdk/initialize.html">initialize</a> throws a <a href="https://api.flutter.dev/flutter/dart-core/StateError-class.html">StateError</a>. Later calls have no effect, and throw a
+<a href="https://api.flutter.dev/flutter/dart-core/StateError-class.html">StateError</a> when they pass a module the first call didn't. Create the module objects for this call too, as
+their native part registers when they're created.</p>
+<p>Fails when a module's native part is missing, for example when the app wasn't rebuilt after adding the module.</p>
 </section>
 
 
@@ -82,52 +87,36 @@ and are available after registering with the following <a href="../../sdk/IaSdk/
   <pre class="language-dart"><code class="language-dart">Future&lt;void&gt; register({
   required List&lt;IaBase&gt; modules,
 }) async {
-  if (!_modulesRegistered) {
-    final arguments = _RequestModelRegisterModules(
-      modules: modules.map(
-        (moduleEntry) {
-          return moduleEntry.module;
-        },
-      ).toList(),
+  &#47;&#47; A call made while another one runs waits for it, then counts as a later call. When that one failed, another
+  &#47;&#47; waiting call may have started meanwhile, so this waits until none runs.
+  for (var pending = _pendingRegistration; pending != null; pending = _pendingRegistration) {
+    await pending.catchError((Object _) {});
+  }
+  if (_modulesRegistered) {
+    final unregisteredModules = [
+      for (final moduleEntry in modules)
+        if (!_registeredModules.contains(moduleEntry.module)) moduleEntry.module.name,
+    ];
+    if (unregisteredModules.isNotEmpty) {
+      throw StateError(
+        &#39;IaSdk.register was already called, so ${unregisteredModules.join(&#39;, &#39;)} can\&#39;t be added. &#39;
+        &#39;Pass all modules in the first call.&#39;,
+      );
+    }
+    return;
+  }
+  if (_initialized || _pendingInitialization != null) {
+    throw StateError(
+      &#39;Call IaSdk.register before initialize: the Android SDK only starts the modules registered before it &#39;
+      &#39;initializes.&#39;,
     );
-    return await _Methods.register.invoke(arguments).then((value) {
-      for (final module in modules) {
-        for (final internalModule
-            in &lt;
-              ({
-                IaBaseModule type,
-                Function(dynamic value) setProperty,
-              })
-            &gt;{
-              (
-                type: IaBaseModule.cardLink,
-                setProperty: (value) =&gt; _cardLink = value,
-              ),
-              (
-                type: IaBaseModule.ordering,
-                setProperty: (value) =&gt; _ordering = value,
-              ),
-              (
-                type: IaBaseModule.overTheCounter,
-                setProperty: (value) =&gt; _overTheCounter = value,
-              ),
-              (
-                type: IaBaseModule.pharmacyDetails,
-                setProperty: (value) =&gt; _pharmacy = value,
-              ),
-              (
-                type: IaBaseModule.prescription,
-                setProperty: (value) =&gt; _prescription = value,
-              ),
-            }) {
-          if (module.module == internalModule.type) {
-            internalModule.setProperty(module);
-          }
-        }
-      }
-      _modulesRegistered = true;
-      return value;
-    });
+  }
+  final registration = _register(modules);
+  _pendingRegistration = registration;
+  try {
+    await registration;
+  } finally {
+    _pendingRegistration = null;
   }
 }</code></pre>
 </section>

@@ -60,6 +60,8 @@
     
 <section class="desc markdown">
   <p>Determines what happens with prescriptions after CardLink NFC scanning.</p>
+<p>Only used on iOS. On Android, a CardLink flow launched by the host app always sends the raw prescriptions, as
+with <a href="../sdk/IaCardLinkFinishAction.html">sendRawPrescriptions</a>.</p>
 </section>
 
 
@@ -111,6 +113,9 @@
 </dt>
 <dd>
   <p>Upload prescriptions to the server (default ordering flow).</p>
+<p>Needs the Ordering module, an API key entitled to ordering, and an initialized SDK whose prerequisites ran in
+the current app session, for example after an SDK screen was shown. Without them, the SDK sends the raw prescriptions instead, as with
+<a href="../sdk/IaCardLinkFinishAction.html">sendRawPrescriptions</a>.</p>
   
 
 </dd>

@@ -57,6 +57,12 @@
 <section class="desc markdown">
   <p>Method and property definitions for the ia.de AppSDK CardLink service.</p>
 <p>CardLink enables NFC-based prescription transfer functionality.</p>
+<p>Methods documented as "Only supported on iOS" or "Only supported on Android" throw a
+<a href="https://api.flutter.dev/flutter/services/MissingPluginException-class.html">MissingPluginException</a> on the other platform. Callbacks and streams with such a note never fire there.</p>
+<p>Failed calls throw a <a href="https://api.flutter.dev/flutter/services/PlatformException-class.html">PlatformException</a>. Its code is <code>INVALID_ARGUMENTS</code> or <code>MISSING_&lt;ARGUMENT&gt;</code> for invalid
+arguments, and otherwise names the method, for example <code>GET_SAVED_CARDS_ERROR</code> or <code>DELETE_CARD_ERROR</code>.
+<a href="../sdk/IaBaseCardLink/launch.html">launch</a> fails with <code>NO_ACTIVITY</code> on Android and <code>NO_VIEW_CONTROLLER</code> on iOS when there's no screen to show
+CardLink on.</p>
 </section>
 
 
@@ -137,6 +143,18 @@
 
 </dd>
 
+        <dt id="consentPhoneNumberListener" class="property">
+  <span class="name"><a href="../sdk/IaBaseCardLink/consentPhoneNumberListener.html">consentPhoneNumberListener</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/StreamController-class.html">StreamController</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Notifier for the phone number the user entered when accepting the consent.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
         <dt id="eventListener" class="property">
   <span class="name"><a href="../sdk/IaBaseCardLink/eventListener.html">eventListener</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/StreamController-class.html">StreamController</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../sdk/IaCardLinkEvent.html">IaCardLinkEvent</a></span>&gt;</span></span>
@@ -161,6 +179,18 @@
 
 </dd>
 
+        <dt id="initializationErrorListener" class="property">
+  <span class="name"><a href="../sdk/IaBaseCardLink/initializationErrorListener.html">initializationErrorListener</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/StreamController-class.html">StreamController</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Notifier for the error description of <a href="../sdk/IaCardLinkEvent.html">IaCardLinkEvent.failedToInitialize</a>, <code>null</code> if none is reported.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
         <dt id="module" class="property">
   <span class="name"><a href="../sdk/IaBaseCardLink/module.html">module</a></span>
   <span class="signature">&#8594; <a href="../sdk/IaBaseModule.html">IaBaseModule</a></span>
@@ -170,6 +200,18 @@
 <dd>
   Relevant <a href="../sdk/IaBaseModule.html">IaBaseModule</a> with functionality extended by this base class.
   <div class="features"><span class="feature">no setter</span><span class="feature">override</span></div>
+
+</dd>
+
+        <dt id="nativeRegistration" class="property inherited">
+  <span class="name"><a href="../sdk/IaBase/nativeRegistration.html">nativeRegistration</a></span>
+  <span class="signature">&#8596; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  
+
+</dt>
+<dd class="inherited">
+  Registration of the module with its native plugin, started when the module is created.
+  <div class="features"><span class="feature">late</span><span class="feature">final</span><span class="feature">inherited</span></div>
 
 </dd>
 
@@ -185,6 +227,19 @@
 
 </dd>
 
+        <dt id="resultListener" class="property">
+  <span class="name"><a href="../sdk/IaBaseCardLink/resultListener.html">resultListener</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/StreamController-class.html">StreamController</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Notifier for the result of <a href="../sdk/IaCardLinkEvent.html">IaCardLinkEvent.finished</a>: the result message, or <code>"canceled"</code> when the user
+cancelled CardLink.
+  <div class="features"><span class="feature">no setter</span></div>
+
+</dd>
+
         <dt id="runtimeType" class="property inherited">
   <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/runtimeType.html">runtimeType</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Type-class.html">Type</a></span>
@@ -194,6 +249,18 @@
 <dd class="inherited">
   A representation of the runtime type of the object.
   <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="savedCardsListener" class="property">
+  <span class="name"><a href="../sdk/IaBaseCardLink/savedCardsListener.html">savedCardsListener</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/StreamController-class.html">StreamController</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../sdk/IaCardLinkSavedCard-class.html">IaCardLinkSavedCard</a></span>&gt;</span></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Notifier for the cards saved with <a href="../sdk/IaCardLinkEvent.html">IaCardLinkEvent.cardSaved</a>.
+  <div class="features"><span class="feature">no setter</span></div>
 
 </dd>
 
@@ -220,7 +287,7 @@
     <dl class="callables">
         <dt id="deleteAllCards" class="callable">
   <span class="name"><a href="../sdk/IaBaseCardLink/deleteAllCards.html">deleteAllCards</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>&gt;</span></span>
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>&gt;</span></span>
   </span>
   
 
@@ -233,7 +300,7 @@
 
         <dt id="deleteAllUserRelatedData" class="callable">
   <span class="name"><a href="../sdk/IaBaseCardLink/deleteAllUserRelatedData.html">deleteAllUserRelatedData</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   </span>
   
 
@@ -246,7 +313,7 @@
 
         <dt id="deleteCard" class="callable">
   <span class="name"><a href="../sdk/IaBaseCardLink/deleteCard.html">deleteCard</a></span><span class="signature">(<wbr>{<span class="parameter" id="deleteCard-param-userId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">userId</span>, </span><span class="parameter" id="deleteCard-param-cardName"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">cardName</span></span>})
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   </span>
   
 
@@ -259,7 +326,7 @@
 
         <dt id="finish" class="callable">
   <span class="name"><a href="../sdk/IaBaseCardLink/finish.html">finish</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   </span>
   
 
@@ -272,7 +339,7 @@
 
         <dt id="getEnvironment" class="callable">
   <span class="name"><a href="../sdk/IaBaseCardLink/getEnvironment.html">getEnvironment</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../sdk/IaCardLinkEnvironment.html">IaCardLinkEnvironment</a></span>&gt;</span></span>
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../sdk/IaCardLinkEnvironment.html">IaCardLinkEnvironment</a></span>&gt;</span></span>
   </span>
   
 
@@ -285,20 +352,33 @@
 
         <dt id="getLogFilePath" class="callable">
   <span class="name"><a href="../sdk/IaBaseCardLink/getLogFilePath.html">getLogFilePath</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>&gt;</span></span>
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>&gt;</span></span>
   </span>
   
 
 </dt>
 <dd>
-  Returns the path to the CardLink SDK log file.
+  Returns the path to the CardLink SDK log file, or <code>null</code> when it isn't available.
+  
+
+</dd>
+
+        <dt id="getSavedCardList" class="callable">
+  <span class="name"><a href="../sdk/IaBaseCardLink/getSavedCardList.html">getSavedCardList</a></span><span class="signature">(<wbr><span class="parameter" id="getSavedCardList-param-userId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">userId</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../sdk/IaCardLinkSavedCard-class.html">IaCardLinkSavedCard</a></span>&gt;</span></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns the saved cards for the specified user, parsed from <a href="../sdk/IaBaseCardLink/getSavedCards.html">getSavedCards</a>.
   
 
 </dd>
 
         <dt id="getSavedCards" class="callable">
   <span class="name"><a href="../sdk/IaBaseCardLink/getSavedCards.html">getSavedCards</a></span><span class="signature">(<wbr><span class="parameter" id="getSavedCards-param-userId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">userId</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>&gt;</span></span>
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>&gt;</span></span>
   </span>
   
 
@@ -311,7 +391,7 @@
 
         <dt id="getVersion" class="callable">
   <span class="name"><a href="../sdk/IaBaseCardLink/getVersion.html">getVersion</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>&gt;</span></span>
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>&gt;</span></span>
   </span>
   
 
@@ -323,8 +403,8 @@
 </dd>
 
         <dt id="launch" class="callable">
-  <span class="name"><a href="../sdk/IaBaseCardLink/launch.html">launch</a></span><span class="signature">(<wbr>{<span class="parameter" id="launch-param-sdkApiKey"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">sdkApiKey</span>, </span><span class="parameter" id="launch-param-flowType"><span>required</span> <span class="type-annotation"><a href="../sdk/IaCardLinkFlowType.html">IaCardLinkFlowType</a></span> <span class="parameter-name">flowType</span>, </span><span class="parameter" id="launch-param-pharmacyId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">pharmacyId</span>, </span><span class="parameter" id="launch-param-consentStatus"><span>required</span> <span class="type-annotation"><a href="../sdk/IaCardLinkConsentStatus.html">IaCardLinkConsentStatus</a></span> <span class="parameter-name">consentStatus</span>, </span><span class="parameter" id="launch-param-phoneNumber"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">phoneNumber</span>, </span><span class="parameter" id="launch-param-userId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">userId</span>, </span><span class="parameter" id="launch-param-finishAction"><span>required</span> <span class="type-annotation"><a href="../sdk/IaCardLinkFinishAction.html">IaCardLinkFinishAction</a></span> <span class="parameter-name">finishAction</span>, </span><span class="parameter" id="launch-param-canCode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">canCode</span>, </span><span class="parameter" id="launch-param-cardName"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">cardName</span>, </span><span class="parameter" id="launch-param-primaryColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">primaryColor</span>, </span><span class="parameter" id="launch-param-buttonsColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">buttonsColor</span>, </span><span class="parameter" id="launch-param-textLinkColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">textLinkColor</span>, </span><span class="parameter" id="launch-param-bottomNavigationColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">bottomNavigationColor</span>, </span><span class="parameter" id="launch-param-environment"><span class="type-annotation"><a href="../sdk/IaCardLinkEnvironment.html">IaCardLinkEnvironment</a>?</span> <span class="parameter-name">environment</span>, </span><span class="parameter" id="launch-param-saveCardEnabled"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">saveCardEnabled</span>, </span><span class="parameter" id="launch-param-appId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">appId</span></span>})
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  <span class="name"><a href="../sdk/IaBaseCardLink/launch.html">launch</a></span><span class="signature">(<wbr>{<span class="parameter" id="launch-param-sdkApiKey"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">sdkApiKey</span>, </span><span class="parameter" id="launch-param-flowType"><span>required</span> <span class="type-annotation"><a href="../sdk/IaCardLinkFlowType.html">IaCardLinkFlowType</a></span> <span class="parameter-name">flowType</span>, </span><span class="parameter" id="launch-param-pharmacyId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">pharmacyId</span>, </span><span class="parameter" id="launch-param-consentStatus"><span>required</span> <span class="type-annotation"><a href="../sdk/IaCardLinkConsentStatus.html">IaCardLinkConsentStatus</a></span> <span class="parameter-name">consentStatus</span>, </span><span class="parameter" id="launch-param-phoneNumber"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">phoneNumber</span>, </span><span class="parameter" id="launch-param-userId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">userId</span>, </span><span class="parameter" id="launch-param-finishAction"><span>required</span> <span class="type-annotation"><a href="../sdk/IaCardLinkFinishAction.html">IaCardLinkFinishAction</a></span> <span class="parameter-name">finishAction</span>, </span><span class="parameter" id="launch-param-canCode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">canCode</span>, </span><span class="parameter" id="launch-param-cardName"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">cardName</span>, </span><span class="parameter" id="launch-param-primaryColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">primaryColor</span>, </span><span class="parameter" id="launch-param-buttonsColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">buttonsColor</span>, </span><span class="parameter" id="launch-param-textLinkColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">textLinkColor</span>, </span><span class="parameter" id="launch-param-bottomNavigationColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">bottomNavigationColor</span>, </span><span class="parameter" id="launch-param-environment"><span class="type-annotation"><a href="../sdk/IaCardLinkEnvironment.html">IaCardLinkEnvironment</a>?</span> <span class="parameter-name">environment</span>, </span><span class="parameter" id="launch-param-saveCardEnabled"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">saveCardEnabled</span>, </span><span class="parameter" id="launch-param-appId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">appId</span>, </span><span class="parameter" id="launch-param-coreAppLogFileURL"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">coreAppLogFileURL</span>, </span><span class="parameter" id="launch-param-supportsLiquidGlass"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">supportsLiquidGlass</span>, </span><span class="parameter" id="launch-param-illustrationColor"><span class="type-annotation"><a href="../sdk/IaCardLinkIllustrationColor.html">IaCardLinkIllustrationColor</a>?</span> <span class="parameter-name">illustrationColor</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   </span>
   
 
@@ -348,6 +428,46 @@
 
 </dd>
 
+        <dt id="reorderSavedCards" class="callable">
+  <span class="name"><a href="../sdk/IaBaseCardLink/reorderSavedCards.html">reorderSavedCards</a></span><span class="signature">(<wbr>{<span class="parameter" id="reorderSavedCards-param-userId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">userId</span>, </span><span class="parameter" id="reorderSavedCards-param-orderedCanCodes"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">orderedCanCodes</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Changes the order in which saved cards are listed.
+  
+
+</dd>
+
+        <dt id="setHostAppLogFilePath" class="callable">
+  <span class="name"><a href="../sdk/IaBaseCardLink/setHostAppLogFilePath.html">setHostAppLogFilePath</a></span><span class="signature">(<wbr><span class="parameter" id="setHostAppLogFilePath-param-path"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">path</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Sets the host app's log file, which users can attach to CardLink problem reports. On iOS it's the SDK-wide
+setting, so it applies to the problem reports of all SDK screens, and an empty <code>path</code> removes the file there.
+  
+
+</dd>
+
+        <dt id="setMocks" class="callable">
+  <span class="name"><a href="../sdk/IaBaseCardLink/setMocks.html">setMocks</a></span><span class="signature">(<wbr><span class="parameter" id="setMocks-param-mocks"><span class="type-annotation"><a href="../sdk/IaCardLinkMocks-class.html">IaCardLinkMocks</a></span> <span class="parameter-name">mocks</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Replaces the CardLink backend with simulated responses, for testing CardLink flows. Not meant for production builds.
+  
+
+</dd>
+
         <dt id="toString" class="callable inherited">
   <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/toString.html">toString</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
@@ -358,6 +478,19 @@
 <dd class="inherited">
   A string representation of this object.
   <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="updateCard" class="callable">
+  <span class="name"><a href="../sdk/IaBaseCardLink/updateCard.html">updateCard</a></span><span class="signature">(<wbr>{<span class="parameter" id="updateCard-param-userId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">userId</span>, </span><span class="parameter" id="updateCard-param-originalName"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">originalName</span>, </span><span class="parameter" id="updateCard-param-name"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">name</span>, </span><span class="parameter" id="updateCard-param-phoneNumber"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">phoneNumber</span>, </span><span class="parameter" id="updateCard-param-canCode"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">canCode</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Replaces the details of a saved card.
+  
 
 </dd>
 

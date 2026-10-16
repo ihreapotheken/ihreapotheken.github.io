@@ -54,7 +54,7 @@
 
     <section class="multi-line-signature">
       
-<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
 <span class="name ">finishAllActivities</span>(<wbr>)
 
       
@@ -62,7 +62,9 @@
     </section>
     
 <section class="desc markdown">
-  <p>Closes any overlaying ia.de screen contents.</p>
+  <p>Closes the ia.de screens shown on top of the app, including screens the SDK opened from them.</p>
+<p>Screens the host app presented itself stay open, and so does a CardLink flow the host launched. On iOS, a CardLink
+flow launched while an SDK screen was shown sits on that screen and closes with it, reporting <code>willExit</code>.</p>
 </section>
 
 

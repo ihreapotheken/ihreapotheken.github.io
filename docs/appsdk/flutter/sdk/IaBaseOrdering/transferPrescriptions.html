@@ -54,11 +54,13 @@
 
     <section class="multi-line-signature">
       
-<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
 <span class="name ">transferPrescriptions</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="transferPrescriptions-param-images"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-typed_data/Uint8List-class.html">Uint8List</a></span>&gt;</span>?</span> <span class="parameter-name">images</span>, </span></li>
 <li><span class="parameter" id="transferPrescriptions-param-pdfs"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a><span class="signature">&lt;<wbr><span class="type-parameter">(<span class="field">{<span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-typed_data/Uint8List-class.html">Uint8List</a></span> <span class="field-name">data</span>, </span><span class="field"><span class="type-annotation"><a href="../../sdk/IaPrescriptionInsuranceType.html">IaPrescriptionInsuranceType</a></span> <span class="field-name">insuranceType</span>}</span>)</span>&gt;</span>?</span> <span class="parameter-name">pdfs</span>, </span></li>
 <li><span class="parameter" id="transferPrescriptions-param-codes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">codes</span>, </span></li>
 <li><span class="parameter" id="transferPrescriptions-param-orderId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">orderId</span>, </span></li>
+<li><span class="parameter" id="transferPrescriptions-param-finishAction"><span class="type-annotation"><a href="../../sdk/IaTransferPrescriptionsFinishAction.html">IaTransferPrescriptionsFinishAction</a></span> <span class="parameter-name">finishAction</span> = <span class="default-value">IaTransferPrescriptionsFinishAction.openCart</span>, </span></li>
+<li><span class="parameter" id="transferPrescriptions-param-showActivityIndicator"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">showActivityIndicator</span> = <span class="default-value">true</span>, </span></li>
 </ol>})
 
       
@@ -68,6 +70,15 @@
 <section class="desc markdown">
   <p>Forwards the specified <code>images</code>, <code>pdfs</code>, or eRezept <code>codes</code> prescription collection to the ia.de backend.</p>
 <p>Each PDF entry is a record containing the binary data and its <a href="../../sdk/IaPrescriptionInsuranceType.html">IaPrescriptionInsuranceType</a>.</p>
+<p><code>finishAction</code> decides what the SDK shows once the transfer is done. <code>showActivityIndicator</code> decides whether
+a loading indicator is shown during the transfer, and is only used on iOS.</p>
+<p>Call it after <code>IaSdk.initialize</code>; before that the call fails. On iOS the SDK first runs its prerequisites when
+needed, which can show Apofinder or the legal documents.</p>
+<p>It completes once the prescriptions are in the cart. On Android, the SDK reports that through the updated cart
+with <a href="../../sdk/IaTransferPrescriptionsFinishAction.html">IaTransferPrescriptionsFinishAction.openCart</a> and <a href="../../sdk/IaTransferPrescriptionsFinishAction.html">IaTransferPrescriptionsFinishAction.noAction</a>, and
+only once the user has closed the confirmation with <a href="../../sdk/IaTransferPrescriptionsFinishAction.html">IaTransferPrescriptionsFinishAction.showBottomSheet</a>.
+Closing the transfer screen during the upload cancels it there, and the call fails.</p>
+<p>An eRezept code the SDK can't read fails the call on iOS. Android skips it and transfers the others.</p>
 </section>
 
 
@@ -79,6 +90,8 @@
   Iterable&lt;({Uint8List data, IaPrescriptionInsuranceType insuranceType})&gt;? pdfs,
   Iterable&lt;String&gt;? codes,
   String? orderId,
+  IaTransferPrescriptionsFinishAction finishAction = IaTransferPrescriptionsFinishAction.openCart,
+  bool showActivityIndicator = true,
 });</code></pre>
 </section>
 

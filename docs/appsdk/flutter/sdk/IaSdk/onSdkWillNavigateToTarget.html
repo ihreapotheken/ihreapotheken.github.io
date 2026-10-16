@@ -55,7 +55,7 @@
     
       <section class="multi-line-signature">
         
-        <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span> Function<span class="signature">(<span class="parameter" id="param-navigationTarget"><span class="type-annotation"><a href="../../sdk/IaSdkNavigationTarget.html">IaSdkNavigationTarget</a></span> <span class="parameter-name">navigationTarget</span></span>)</span>?
+        <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span> Function<span class="signature">(<span class="parameter" id="param-navigationTarget"><span class="type-annotation"><a href="../../sdk/IaSdkNavigationTarget.html">IaSdkNavigationTarget</a></span> <span class="parameter-name">navigationTarget</span></span>)</span>?
         <span class="name ">onSdkWillNavigateToTarget</span>
         <div class="features"><span class="feature">getter/setter pair</span></div>
 
@@ -65,9 +65,13 @@
   <p>Called when the SDK is about to navigate to a destination that the host app can override.</p>
 <p>For example, if the SDK would present the cart screen contents, the host app can switch to its own contents by returning <code>false</code>.</p>
 <p>Return <code>true</code> to let the SDK proceed with its built-in presentation.</p>
+<p>On Android the SDK waits at most 500 ms for the answer and otherwise proceeds with its
+built-in presentation. A later answer is ignored, so answer without awaiting slow work, or the
+host's screen and the SDK's screen both open. The Android SDK also opens the screens of <code>IaProductGrid</code>
+(product details) and of <code>transferPrescriptions</code> without asking, including the navigation within them.</p>
 <p>Usage:</p>
 <pre class="language-dart"><code class="language-dart">IaSdk.instance.onSdkWillNavigateToTarget = (navigationTarget) async {
-  if (navigationTarget == SdkNavigationTarget.cart) {
+  if (navigationTarget == IaSdkNavigationTarget.cart) {
     // Switch to your own cart tab.
     switchToTab(TabType.cart);
     return false;

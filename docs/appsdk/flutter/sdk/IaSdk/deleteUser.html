@@ -54,7 +54,7 @@
 
     <section class="multi-line-signature">
       
-<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
 <span class="name ">deleteUser</span>(<wbr>)
 
       
@@ -62,8 +62,10 @@
     </section>
     
 <section class="desc markdown">
-  <p>Deletes the user account from the SDK.</p>
-<p>This is different from <a href="../../sdk/IaSdk/logout.html">logout</a> which clears local data — this deletes the user on the backend.</p>
+  <p>Deletes the user data the SDK stores on the device: the guest and registered user with their name, email,
+phone number and addresses.</p>
+<p>It makes no backend request. <a href="../../sdk/IaSdk/logout.html">logout</a> deletes this data too, and also resets the prerequisites, the cart and
+the pharmacy.</p>
 <p>Note: Only supported on iOS.</p>
 </section>
 

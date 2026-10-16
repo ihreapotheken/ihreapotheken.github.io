@@ -56,6 +56,8 @@
     
 <section class="desc markdown">
   <p>Method and property definitions for the ia.de AppSDK Ordering service.</p>
+<p>Methods documented as "Only supported on iOS" or "Only supported on Android" throw a
+<a href="https://api.flutter.dev/flutter/services/MissingPluginException-class.html">MissingPluginException</a> on the other platform. Callbacks and streams with such a note never fire there.</p>
 </section>
 
 
@@ -136,6 +138,18 @@
 
 </dd>
 
+        <dt id="nativeRegistration" class="property inherited">
+  <span class="name"><a href="../sdk/IaBase/nativeRegistration.html">nativeRegistration</a></span>
+  <span class="signature">&#8596; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  
+
+</dt>
+<dd class="inherited">
+  Registration of the module with its native plugin, started when the module is created.
+  <div class="features"><span class="feature">late</span><span class="feature">final</span><span class="feature">inherited</span></div>
+
+</dd>
+
         <dt id="orderingDidFinishOrderListener" class="property">
   <span class="name"><a href="../sdk/IaBaseOrdering/orderingDidFinishOrderListener.html">orderingDidFinishOrderListener</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/StreamController-class.html">StreamController</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../sdk/IaModelOrderingTransactionSignatures-class.html">IaModelOrderingTransactionSignatures</a></span>&gt;</span></span>
@@ -183,7 +197,7 @@
     <dl class="callables">
         <dt id="clearCart" class="callable">
   <span class="name"><a href="../sdk/IaBaseOrdering/clearCart.html">clearCart</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   </span>
   
 
@@ -196,7 +210,7 @@
 
         <dt id="deleteOrderHistory" class="callable">
   <span class="name"><a href="../sdk/IaBaseOrdering/deleteOrderHistory.html">deleteOrderHistory</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   </span>
   
 
@@ -208,21 +222,35 @@
 </dd>
 
         <dt id="getCartDetails" class="callable">
-  <span class="name"><a href="../sdk/IaBaseOrdering/getCartDetails.html">getCartDetails</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span>?</span>&gt;</span></span>
+  <span class="name"><a href="../sdk/IaBaseOrdering/getCartDetails.html">getCartDetails</a></span><span class="signature">(<wbr>{<span class="parameter" id="getCartDetails-param-allowCached"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">allowCached</span> = <span class="default-value">true</span>, </span><span class="parameter" id="getCartDetails-param-shouldEmitCartUpdate"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">shouldEmitCartUpdate</span> = <span class="default-value">false</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span>?</span>&gt;</span></span>
   </span>
   
 
 </dt>
 <dd>
-  Returns the current cart details, or <code>null</code> if the cart is empty.
+  Returns the current cart details, or <code>null</code> if there's no cart. A cart the user emptied can be returned
+without items.
+  
+
+</dd>
+
+        <dt id="getCartState" class="callable">
+  <span class="name"><a href="../sdk/IaBaseOrdering/getCartState.html">getCartState</a></span><span class="signature">(<wbr>{<span class="parameter" id="getCartState-param-allowCached"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">allowCached</span> = <span class="default-value">true</span>, </span><span class="parameter" id="getCartState-param-shouldEmitCartUpdate"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">shouldEmitCartUpdate</span> = <span class="default-value">false</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../sdk/IaModelOrderingCartState-class.html">IaModelOrderingCartState</a>?</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns the current cart as the model <a href="../sdk/IaBaseOrdering/orderingDidUpdateCartListener.html">orderingDidUpdateCartListener</a> reports, or <code>null</code> if there's no cart.
   
 
 </dd>
 
         <dt id="launchCartScreen" class="callable">
   <span class="name"><a href="../sdk/IaBaseOrdering/launchCartScreen.html">launchCartScreen</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   </span>
   
 
@@ -260,8 +288,8 @@
 </dd>
 
         <dt id="transferPrescriptions" class="callable">
-  <span class="name"><a href="../sdk/IaBaseOrdering/transferPrescriptions.html">transferPrescriptions</a></span><span class="signature">(<wbr>{<span class="parameter" id="transferPrescriptions-param-images"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-typed_data/Uint8List-class.html">Uint8List</a></span>&gt;</span>?</span> <span class="parameter-name">images</span>, </span><span class="parameter" id="transferPrescriptions-param-pdfs"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a><span class="signature">&lt;<wbr><span class="type-parameter">(<span class="field">{<span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-typed_data/Uint8List-class.html">Uint8List</a></span> <span class="field-name">data</span>, </span><span class="field"><span class="type-annotation"><a href="../sdk/IaPrescriptionInsuranceType.html">IaPrescriptionInsuranceType</a></span> <span class="field-name">insuranceType</span>}</span>)</span>&gt;</span>?</span> <span class="parameter-name">pdfs</span>, </span><span class="parameter" id="transferPrescriptions-param-codes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">codes</span>, </span><span class="parameter" id="transferPrescriptions-param-orderId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">orderId</span></span>})
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  <span class="name"><a href="../sdk/IaBaseOrdering/transferPrescriptions.html">transferPrescriptions</a></span><span class="signature">(<wbr>{<span class="parameter" id="transferPrescriptions-param-images"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-typed_data/Uint8List-class.html">Uint8List</a></span>&gt;</span>?</span> <span class="parameter-name">images</span>, </span><span class="parameter" id="transferPrescriptions-param-pdfs"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a><span class="signature">&lt;<wbr><span class="type-parameter">(<span class="field">{<span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-typed_data/Uint8List-class.html">Uint8List</a></span> <span class="field-name">data</span>, </span><span class="field"><span class="type-annotation"><a href="../sdk/IaPrescriptionInsuranceType.html">IaPrescriptionInsuranceType</a></span> <span class="field-name">insuranceType</span>}</span>)</span>&gt;</span>?</span> <span class="parameter-name">pdfs</span>, </span><span class="parameter" id="transferPrescriptions-param-codes"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Iterable-class.html">Iterable</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">codes</span>, </span><span class="parameter" id="transferPrescriptions-param-orderId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">orderId</span>, </span><span class="parameter" id="transferPrescriptions-param-finishAction"><span class="type-annotation"><a href="../sdk/IaTransferPrescriptionsFinishAction.html">IaTransferPrescriptionsFinishAction</a></span> <span class="parameter-name">finishAction</span> = <span class="default-value">IaTransferPrescriptionsFinishAction.openCart</span>, </span><span class="parameter" id="transferPrescriptions-param-showActivityIndicator"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">showActivityIndicator</span> = <span class="default-value">true</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   </span>
   
 

@@ -68,6 +68,7 @@
     
 <section class="desc markdown">
   <p>Notifier object implemented for informing the client integration of cart item changes.</p>
+<p>On Android, where updates only carry the counts, an update with the same counts as the previous one isn't sent.</p>
 <p>Usage:</p>
 <pre class="language-dart"><code class="language-dart">orderingDidUpdateCartListener.stream.listen((data) {
   // Process data.

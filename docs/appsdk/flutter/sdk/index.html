@@ -152,6 +152,14 @@
   Base native view definitions.
 </dd>
 
+          <dt id="IaCardLinkMocks">
+  <span class="name "><a href="../sdk/IaCardLinkMocks-class.html">IaCardLinkMocks</a></span> 
+
+</dt>
+<dd>
+  Simulated CardLink backend responses, for testing CardLink flows without a health card.
+</dd>
+
           <dt id="IaCardLinkSavedCard">
   <span class="name "><a href="../sdk/IaCardLinkSavedCard-class.html">IaCardLinkSavedCard</a></span> 
 
@@ -166,6 +174,22 @@
 </dt>
 <dd>
   Data model representing a CardLink session.
+</dd>
+
+          <dt id="IaHeaderConfiguration">
+  <span class="name "><a href="../sdk/IaHeaderConfiguration-class.html">IaHeaderConfiguration</a></span> 
+
+</dt>
+<dd>
+  Configuration options for SDK header appearance.
+</dd>
+
+          <dt id="IaModelOrderingCartProduct">
+  <span class="name "><a href="../sdk/IaModelOrderingCartProduct-class.html">IaModelOrderingCartProduct</a></span> 
+
+</dt>
+<dd>
+  Product in the shopping cart.
 </dd>
 
           <dt id="IaModelOrderingCartState">
@@ -184,12 +208,44 @@
   Information about a completed order.
 </dd>
 
+          <dt id="IaModelPharmacy">
+  <span class="name "><a href="../sdk/IaModelPharmacy-class.html">IaModelPharmacy</a></span> 
+
+</dt>
+<dd>
+  Details of the selected pharmacy, returned by <code>getPharmacy</code>.
+</dd>
+
+          <dt id="IaModelPrescriptionEPrescriptionScan">
+  <span class="name "><a href="../sdk/IaModelPrescriptionEPrescriptionScan-class.html">IaModelPrescriptionEPrescriptionScan</a></span> 
+
+</dt>
+<dd>
+  E-prescription (eRezept) QR code scanned in the SDK prescription scanner.
+</dd>
+
+          <dt id="IaModelPrescriptionScanDecision">
+  <span class="name "><a href="../sdk/IaModelPrescriptionScanDecision-class.html">IaModelPrescriptionScanDecision</a></span> 
+
+</dt>
+<dd>
+  Tells the SDK how to continue after the host app received a scanned prescription.
+</dd>
+
           <dt id="IaPrerequisitesConfiguration">
   <span class="name "><a href="../sdk/IaPrerequisitesConfiguration-class.html">IaPrerequisitesConfiguration</a></span> 
 
 </dt>
 <dd>
   Configuration options for SDK prerequisites.
+</dd>
+
+          <dt id="IaPrimaryButtonConfiguration">
+  <span class="name "><a href="../sdk/IaPrimaryButtonConfiguration-class.html">IaPrimaryButtonConfiguration</a></span> 
+
+</dt>
+<dd>
+  Configuration options for SDK primary button appearance.
 </dd>
 
           <dt id="IaSdk">
@@ -200,12 +256,28 @@
   Main entrypoint for the ia.de AppSDK services and features.
 </dd>
 
+          <dt id="IaSdkAnalyticsEvent">
+  <span class="name "><a href="../sdk/IaSdkAnalyticsEvent-class.html">IaSdkAnalyticsEvent</a></span> 
+
+</dt>
+<dd>
+  Analytics event tracked by the SDK, reported through <a href="../sdk/IaSdk/analyticsEventListener.html">IaSdk.analyticsEventListener</a>.
+</dd>
+
           <dt id="IaSdkConfiguration">
   <span class="name "><a href="../sdk/IaSdkConfiguration-class.html">IaSdkConfiguration</a></span> 
 
 </dt>
 <dd>
   Basic definition for the ia.de SDK client configuration.
+</dd>
+
+          <dt id="IaSdkConfigurationCardLink">
+  <span class="name "><a href="../sdk/IaSdkConfigurationCardLink-class.html">IaSdkConfigurationCardLink</a></span> 
+
+</dt>
+<dd>
+  Configuration for CardLink flows the SDK starts itself, for example from the "redeem prescription" screen.
 </dd>
 
           <dt id="IaSdkConfigurationFooter">
@@ -224,12 +296,76 @@
   Configuration options for SDK initialization behavior.
 </dd>
 
+          <dt id="IaSdkConfigurationQa">
+  <span class="name "><a href="../sdk/IaSdkConfigurationQa-class.html">IaSdkConfigurationQa</a></span> 
+
+</dt>
+<dd>
+  QA options for testing an integration. Not meant for production builds.
+</dd>
+
+          <dt id="IaSdkLogMessage">
+  <span class="name "><a href="../sdk/IaSdkLogMessage-class.html">IaSdkLogMessage</a></span> 
+
+</dt>
+<dd>
+  Log message written by the SDK, reported through <a href="../sdk/IaSdk/logMessageListener.html">IaSdk.logMessageListener</a>.
+</dd>
+
           <dt id="IaSdkPlatformView">
   <span class="name "><a href="../sdk/IaSdkPlatformView-class.html">IaSdkPlatformView</a></span> 
 
 </dt>
 <dd>
   Inline platform view widget that hosts a native SDK component.
+</dd>
+
+          <dt id="IaSdkPrerequisitesResult">
+  <span class="name "><a href="../sdk/IaSdkPrerequisitesResult-class.html">IaSdkPrerequisitesResult</a></span> 
+
+</dt>
+<dd>
+  Outcome of the prerequisites flow, returned by <a href="../sdk/IaSdk/launchPrerequisiteFlow.html">IaSdk.launchPrerequisiteFlow</a>.
+</dd>
+
+          <dt id="IaSdkQaMockBundlePermissions">
+  <span class="name "><a href="../sdk/IaSdkQaMockBundlePermissions-class.html">IaSdkQaMockBundlePermissions</a></span> 
+
+</dt>
+<dd>
+  Mocked module entitlements, see <a href="../sdk/IaSdkConfigurationQa/mockBundlePermissions.html">IaSdkConfigurationQa.mockBundlePermissions</a>.
+</dd>
+
+          <dt id="IaSdkQaMockForceUpdate">
+  <span class="name "><a href="../sdk/IaSdkQaMockForceUpdate-class.html">IaSdkQaMockForceUpdate</a></span> 
+
+</dt>
+<dd>
+  Mocked required app update, see <a href="../sdk/IaSdkConfigurationQa/mockForceUpdate.html">IaSdkConfigurationQa.mockForceUpdate</a>.
+</dd>
+
+          <dt id="IaSdkQaMockSdkFeatures">
+  <span class="name "><a href="../sdk/IaSdkQaMockSdkFeatures-class.html">IaSdkQaMockSdkFeatures</a></span> 
+
+</dt>
+<dd>
+  Mocked SDK features of the pharmacy, see <a href="../sdk/IaSdkConfigurationQa/mockSdkFeatures.html">IaSdkConfigurationQa.mockSdkFeatures</a>.
+</dd>
+
+          <dt id="IaSecondaryButtonConfiguration">
+  <span class="name "><a href="../sdk/IaSecondaryButtonConfiguration-class.html">IaSecondaryButtonConfiguration</a></span> 
+
+</dt>
+<dd>
+  Configuration options for SDK secondary button appearance.
+</dd>
+
+          <dt id="IaUIConfiguration">
+  <span class="name "><a href="../sdk/IaUIConfiguration-class.html">IaUIConfiguration</a></span> 
+
+</dt>
+<dd>
+  Configuration options for SDK UI appearance.
 </dd>
 
       </dl>
@@ -294,12 +430,52 @@
   CardLink flow type determining which experience to launch.
 </dd>
 
+          <dt id="IaCardLinkIllustrationColor">
+  <span class="name "><a href="../sdk/IaCardLinkIllustrationColor.html">IaCardLinkIllustrationColor</a></span> 
+
+</dt>
+<dd>
+  Color of the illustrations in CardLink screens.
+</dd>
+
+          <dt id="IaCardLinkSessionMockResponse">
+  <span class="name "><a href="../sdk/IaCardLinkSessionMockResponse.html">IaCardLinkSessionMockResponse</a></span> 
+
+</dt>
+<dd>
+  Simulated response to CardLink session creation, see <a href="../sdk/IaCardLinkMocks/sessionResponse.html">IaCardLinkMocks.sessionResponse</a>.
+</dd>
+
+          <dt id="IaCardLinkVerificationMockResponse">
+  <span class="name "><a href="../sdk/IaCardLinkVerificationMockResponse.html">IaCardLinkVerificationMockResponse</a></span> 
+
+</dt>
+<dd>
+  Simulated response to the SMS code verification, see <a href="../sdk/IaCardLinkMocks/verificationResponse.html">IaCardLinkMocks.verificationResponse</a>.
+</dd>
+
+          <dt id="IaHeaderStyle">
+  <span class="name "><a href="../sdk/IaHeaderStyle.html">IaHeaderStyle</a></span> 
+
+</dt>
+<dd>
+  Header style options for SDK navigation bars and headers.
+</dd>
+
           <dt id="IaPrescriptionInsuranceType">
   <span class="name "><a href="../sdk/IaPrescriptionInsuranceType.html">IaPrescriptionInsuranceType</a></span> 
 
 </dt>
 <dd>
   Insurance type classification for PDF prescriptions.
+</dd>
+
+          <dt id="IaPrescriptionScannerType">
+  <span class="name "><a href="../sdk/IaPrescriptionScannerType.html">IaPrescriptionScannerType</a></span> 
+
+</dt>
+<dd>
+  Kind of prescription the SDK scanner captures.
 </dd>
 
           <dt id="IaProductDisplayType">
@@ -310,6 +486,14 @@
   Product display type determining which product collection to show.
 </dd>
 
+          <dt id="IaSdkAnalyticsConsent">
+  <span class="name "><a href="../sdk/IaSdkAnalyticsConsent.html">IaSdkAnalyticsConsent</a></span> 
+
+</dt>
+<dd>
+  User consent for the SDK's analytics tracking.
+</dd>
+
           <dt id="IaSdkConfigurationServerEnvironment">
   <span class="name "><a href="../sdk/IaSdkConfigurationServerEnvironment.html">IaSdkConfigurationServerEnvironment</a></span> 
 
@@ -318,12 +502,45 @@
   Identifier for the ia.de server environments.
 </dd>
 
+          <dt id="IaSdkInitializationState">
+  <span class="name "><a href="../sdk/IaSdkInitializationState.html">IaSdkInitializationState</a></span> 
+
+</dt>
+<dd>
+  Initialization state of the SDK, reported through <a href="../sdk/IaSdk/initializationStateListener.html">IaSdk.initializationStateListener</a>.
+</dd>
+
           <dt id="IaSdkNavigationTarget">
   <span class="name "><a href="../sdk/IaSdkNavigationTarget.html">IaSdkNavigationTarget</a></span> 
 
 </dt>
 <dd>
   Navigation targets that the SDK may navigate to, which the host app can optionally override.
+</dd>
+
+          <dt id="IaSdkQaFeature">
+  <span class="name "><a href="../sdk/IaSdkQaFeature.html">IaSdkQaFeature</a></span> 
+
+</dt>
+<dd>
+  QA tools of the iOS SDK.
+</dd>
+
+          <dt id="IaSdkScreenEmbedStyle">
+  <span class="name "><a href="../sdk/IaSdkScreenEmbedStyle.html">IaSdkScreenEmbedStyle</a></span> 
+
+</dt>
+<dd>
+  How an SDK screen embedded with <a href="../sdk/IaSdkPlatformView-class.html">IaSdkPlatformView</a> is shown by the host, which decides the button the SDK puts in
+its navigation bar.
+</dd>
+
+          <dt id="IaTransferPrescriptionsFinishAction">
+  <span class="name "><a href="../sdk/IaTransferPrescriptionsFinishAction.html">IaTransferPrescriptionsFinishAction</a></span> 
+
+</dt>
+<dd>
+  What the SDK shows after prescriptions were transferred with <code>transferPrescriptions</code>.
 </dd>
 
       </dl>

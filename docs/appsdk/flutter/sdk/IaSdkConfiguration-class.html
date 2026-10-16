@@ -64,7 +64,7 @@
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="IaSdkConfiguration.new" class="callable">
-          <span class="name"><a href="../sdk/IaSdkConfiguration/IaSdkConfiguration.html">IaSdkConfiguration</a></span><span class="signature">({<span class="parameter" id="-param-accessKey"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">accessKey</span>, </span><span class="parameter" id="-param-clientId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">clientId</span>, </span><span class="parameter" id="-param-serverEnvironment"><span>required</span> <span class="type-annotation"><a href="../sdk/IaSdkConfigurationServerEnvironment.html">IaSdkConfigurationServerEnvironment</a></span> <span class="parameter-name">serverEnvironment</span>, </span><span class="parameter" id="-param-shouldFetchThemeFromRemote"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">shouldFetchThemeFromRemote</span> = <span class="default-value">true</span>, </span><span class="parameter" id="-param-footer"><span class="type-annotation"><a href="../sdk/IaSdkConfigurationFooter-class.html">IaSdkConfigurationFooter</a></span> <span class="parameter-name">footer</span> = <span class="default-value">const IaSdkConfigurationFooter()</span>, </span><span class="parameter" id="-param-initialization"><span class="type-annotation"><a href="../sdk/IaSdkConfigurationInitialization-class.html">IaSdkConfigurationInitialization</a></span> <span class="parameter-name">initialization</span> = <span class="default-value">const IaSdkConfigurationInitialization()</span></span>})</span>
+          <span class="name"><a href="../sdk/IaSdkConfiguration/IaSdkConfiguration.html">IaSdkConfiguration</a></span><span class="signature">({<span class="parameter" id="param-accessKey"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">accessKey</span>, </span><span class="parameter" id="param-clientId"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">clientId</span>, </span><span class="parameter" id="param-serverEnvironment"><span>required</span> <span class="type-annotation"><a href="../sdk/IaSdkConfigurationServerEnvironment.html">IaSdkConfigurationServerEnvironment</a></span> <span class="parameter-name">serverEnvironment</span>, </span><span class="parameter" id="param-shouldFetchThemeFromRemote"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">shouldFetchThemeFromRemote</span> = <span class="default-value">true</span>, </span><span class="parameter" id="param-footer"><span class="type-annotation"><a href="../sdk/IaSdkConfigurationFooter-class.html">IaSdkConfigurationFooter</a></span> <span class="parameter-name">footer</span> = <span class="default-value">const IaSdkConfigurationFooter()</span>, </span><span class="parameter" id="param-initialization"><span class="type-annotation"><a href="../sdk/IaSdkConfigurationInitialization-class.html">IaSdkConfigurationInitialization</a></span> <span class="parameter-name">initialization</span> = <span class="default-value">const IaSdkConfigurationInitialization()</span>, </span><span class="parameter" id="param-uiConfiguration"><span class="type-annotation"><a href="../sdk/IaUIConfiguration-class.html">IaUIConfiguration</a></span> <span class="parameter-name">uiConfiguration</span> = <span class="default-value">const IaUIConfiguration()</span>, </span><span class="parameter" id="param-isPickupLockerAndCourierShippingEnabled"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">isPickupLockerAndCourierShippingEnabled</span>, </span><span class="parameter" id="param-appStoreId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">appStoreId</span>, </span><span class="parameter" id="param-playStoreId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">playStoreId</span>, </span><span class="parameter" id="param-isAnalyticsEnabled"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">isAnalyticsEnabled</span>, </span><span class="parameter" id="param-isHapticFeedbackEnabled"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">isHapticFeedbackEnabled</span>, </span><span class="parameter" id="param-qaConfiguration"><span class="type-annotation"><a href="../sdk/IaSdkConfigurationQa-class.html">IaSdkConfigurationQa</a>?</span> <span class="parameter-name">qaConfiguration</span>, </span><span class="parameter" id="param-cardLink"><span class="type-annotation"><a href="../sdk/IaSdkConfigurationCardLink-class.html">IaSdkConfigurationCardLink</a>?</span> <span class="parameter-name">cardLink</span>, </span><span class="parameter" id="param-hostAppLogFilePath"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">hostAppLogFilePath</span></span>})</span>
         </dt>
         <dd>
           Generates an instance of the ia.de SDK client configuration.
@@ -85,6 +85,30 @@
 </dt>
 <dd>
   Key used to authenticate the client setup with the backend service.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="appStoreId" class="property">
+  <span class="name"><a href="../sdk/IaSdkConfiguration/appStoreId.html">appStoreId</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
+  
+
+</dt>
+<dd>
+  App Store identifier of the host app, used by the SDK to link to the store listing (for example for updates).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="cardLink" class="property">
+  <span class="name"><a href="../sdk/IaSdkConfiguration/cardLink.html">cardLink</a></span>
+  <span class="signature">&#8594; <a href="../sdk/IaSdkConfigurationCardLink-class.html">IaSdkConfigurationCardLink</a>?</span>
+  
+
+</dt>
+<dd>
+  Configuration for CardLink flows the SDK starts itself, for example from the "redeem prescription" screen.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -125,6 +149,18 @@
 
 </dd>
 
+        <dt id="hostAppLogFilePath" class="property">
+  <span class="name"><a href="../sdk/IaSdkConfiguration/hostAppLogFilePath.html">hostAppLogFilePath</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
+  
+
+</dt>
+<dd>
+  Path to the host app's log file, attached to problem reports sent from SDK screens.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="initialization" class="property">
   <span class="name"><a href="../sdk/IaSdkConfiguration/initialization.html">initialization</a></span>
   <span class="signature">&#8594; <a href="../sdk/IaSdkConfigurationInitialization-class.html">IaSdkConfigurationInitialization</a></span>
@@ -133,6 +169,66 @@
 </dt>
 <dd>
   Initialization configuration options.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="isAnalyticsEnabled" class="property">
+  <span class="name"><a href="../sdk/IaSdkConfiguration/isAnalyticsEnabled.html">isAnalyticsEnabled</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span>
+  
+
+</dt>
+<dd>
+  Whether the SDK tracks analytics events, reported through <a href="../sdk/IaSdk/analyticsEventListener.html">IaSdk.analyticsEventListener</a>.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="isHapticFeedbackEnabled" class="property">
+  <span class="name"><a href="../sdk/IaSdkConfiguration/isHapticFeedbackEnabled.html">isHapticFeedbackEnabled</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span>
+  
+
+</dt>
+<dd>
+  Whether SDK screens use haptic feedback. Can be changed later with <a href="../sdk/IaSdk/setHapticFeedbackEnabled.html">IaSdk.setHapticFeedbackEnabled</a>.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="isPickupLockerAndCourierShippingEnabled" class="property">
+  <span class="name"><a href="../sdk/IaSdkConfiguration/isPickupLockerAndCourierShippingEnabled.html">isPickupLockerAndCourierShippingEnabled</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span>
+  
+
+</dt>
+<dd>
+  Whether checkout offers pickup locker and courier shipping as delivery options.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="playStoreId" class="property">
+  <span class="name"><a href="../sdk/IaSdkConfiguration/playStoreId.html">playStoreId</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
+  
+
+</dt>
+<dd>
+  Google Play identifier of the host app, used by the SDK to link to the store listing (for example for updates).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="qaConfiguration" class="property">
+  <span class="name"><a href="../sdk/IaSdkConfiguration/qaConfiguration.html">qaConfiguration</a></span>
+  <span class="signature">&#8594; <a href="../sdk/IaSdkConfigurationQa-class.html">IaSdkConfigurationQa</a>?</span>
+  
+
+</dt>
+<dd>
+  QA options for testing an integration. Not meant for production builds.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -169,6 +265,18 @@
 </dt>
 <dd>
   Whether to fetch theme configuration from remote server.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="uiConfiguration" class="property">
+  <span class="name"><a href="../sdk/IaSdkConfiguration/uiConfiguration.html">uiConfiguration</a></span>
+  <span class="signature">&#8594; <a href="../sdk/IaUIConfiguration-class.html">IaUIConfiguration</a></span>
+  
+
+</dt>
+<dd>
+  UI appearance configuration options.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>

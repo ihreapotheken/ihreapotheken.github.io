@@ -136,6 +136,8 @@ Default behavior is to present SDK's thank you screen.</p>
 </dt>
 <dd>
   <p>"Impressum" button is tapped on the footer. If not handled it will open webview with content from CMS.</p>
+<p>Note: On Android only reported with <a href="../sdk/IaSdkConfigurationFooter/isImprintHandledByHostApp.html">IaSdkConfigurationFooter.isImprintHandledByHostApp</a>, and the SDK
+then never opens its own imprint page.</p>
   
 
 </dd>
@@ -148,6 +150,7 @@ Default behavior is to present SDK's thank you screen.</p>
 </dt>
 <dd>
   <p>"Datenverarbeitung" button is tapped on the footer. Nothing happens if not handled.</p>
+<p>The button is shown when <a href="../sdk/IaSdkConfigurationFooter/shouldShowDataProcessing.html">IaSdkConfigurationFooter.shouldShowDataProcessing</a> is <code>true</code>.</p>
   
 
 </dd>
@@ -161,6 +164,58 @@ Default behavior is to present SDK's thank you screen.</p>
 <dd>
   <p>SDK intends to open Apofinder from an internal flow (not prerequisites).
 Triggers include product details ("Apotheke wählen") and pharmacy screen (change pharmacy).</p>
+  
+
+</dd>
+
+            <dt id="start" class="constant">
+    <span class="name ">start</span>
+  <span class="signature">&#8594; const <a href="../sdk/IaSdkNavigationTarget.html">IaSdkNavigationTarget</a></span>
+  
+
+</dt>
+<dd>
+  <p>SDK intends to open the start screen.</p>
+<p>Note: Only reported on Android.</p>
+  
+
+</dd>
+
+            <dt id="search" class="constant">
+    <span class="name ">search</span>
+  <span class="signature">&#8594; const <a href="../sdk/IaSdkNavigationTarget.html">IaSdkNavigationTarget</a></span>
+  
+
+</dt>
+<dd>
+  <p>SDK intends to open the product search.</p>
+<p>Note: Only reported on Android.</p>
+  
+
+</dd>
+
+            <dt id="redeemPrescription" class="constant">
+    <span class="name ">redeemPrescription</span>
+  <span class="signature">&#8594; const <a href="../sdk/IaSdkNavigationTarget.html">IaSdkNavigationTarget</a></span>
+  
+
+</dt>
+<dd>
+  <p>SDK intends to open the "redeem prescription" screen.</p>
+<p>Note: Only reported on Android.</p>
+  
+
+</dd>
+
+            <dt id="thankYouCompleted" class="constant">
+    <span class="name ">thankYouCompleted</span>
+  <span class="signature">&#8594; const <a href="../sdk/IaSdkNavigationTarget.html">IaSdkNavigationTarget</a></span>
+  
+
+</dt>
+<dd>
+  <p>The SDK finished the thank-you screen shown after an order.</p>
+<p>Note: Only reported on Android.</p>
   
 
 </dd>

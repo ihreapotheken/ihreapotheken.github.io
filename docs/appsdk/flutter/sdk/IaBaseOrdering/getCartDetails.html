@@ -54,15 +54,22 @@
 
     <section class="multi-line-signature">
       
-<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span>?</span>&gt;</span></span>
-<span class="name ">getCartDetails</span>(<wbr>)
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>, <span class="type-parameter">dynamic</span>&gt;</span>?</span>&gt;</span></span>
+<span class="name ">getCartDetails</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="getCartDetails-param-allowCached"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">allowCached</span> = <span class="default-value">true</span>, </span></li>
+<li><span class="parameter" id="getCartDetails-param-shouldEmitCartUpdate"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">shouldEmitCartUpdate</span> = <span class="default-value">false</span>, </span></li>
+</ol>})
 
       
 
     </section>
     
 <section class="desc markdown">
-  <p>Returns the current cart details, or <code>null</code> if the cart is empty.</p>
+  <p>Returns the current cart details, or <code>null</code> if there's no cart. A cart the user emptied can be returned
+without items.</p>
+<p>It fails until the SDK has run its prerequisites in the current app session, for example when an SDK screen or
+component was shown, and again after they're reset.</p>
+<p>With <code>allowCached</code> the SDK may return previously loaded details instead of loading them again.
+With <code>shouldEmitCartUpdate</code> the result is also reported through <a href="../../sdk/IaBaseOrdering/orderingDidUpdateCartListener.html">orderingDidUpdateCartListener</a>.</p>
 <p>Note: Only supported on iOS.</p>
 </section>
 
@@ -70,7 +77,10 @@
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">Future&lt;Map&lt;String, dynamic&gt;?&gt; getCartDetails();</code></pre>
+  <pre class="language-dart"><code class="language-dart">Future&lt;Map&lt;String, dynamic&gt;?&gt; getCartDetails({
+  bool allowCached = true,
+  bool shouldEmitCartUpdate = false,
+});</code></pre>
 </section>
 
 

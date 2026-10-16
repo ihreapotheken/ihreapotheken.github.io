@@ -54,7 +54,7 @@
 
     <section class="multi-line-signature">
       
-<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../sdk/IaSdkConfigurationServerEnvironment.html">IaSdkConfigurationServerEnvironment</a>?</span>&gt;</span></span>
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../sdk/IaSdkConfigurationServerEnvironment.html">IaSdkConfigurationServerEnvironment</a></span>&gt;</span></span>
 <span class="name ">getEnvironment</span>(<wbr>)
 
       
@@ -62,18 +62,20 @@
     </section>
     
 <section class="desc markdown">
-  <p>Returns the current server environment.</p>
-<p>Note: Only supported on iOS.</p>
+  <p>Returns the current server environment. Before <a href="../../sdk/IaSdk/initialize.html">initialize</a> it's the SDK's default, production.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">Future&lt;IaSdkConfigurationServerEnvironment?&gt; getEnvironment() async {
+  <pre class="language-dart"><code class="language-dart">Future&lt;IaSdkConfigurationServerEnvironment&gt; getEnvironment() async {
   final result = await _Methods.getEnvironment.invoke&lt;String?&gt;();
-  if (result == null) return null;
-  return IaSdkConfigurationServerEnvironment.values.where((e) =&gt; e.name == result).firstOrNull;
+  final environment = IaSdkConfigurationServerEnvironment.values.where((e) =&gt; e.name == result).firstOrNull;
+  if (environment == null) {
+    throw StateError(&#39;getEnvironment: Unknown environment $result.&#39;);
+  }
+  return environment;
 }</code></pre>
 </section>
 

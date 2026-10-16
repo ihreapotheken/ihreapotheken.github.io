@@ -64,7 +64,7 @@
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="IaModelOrderingCartState.new" class="callable">
-          <span class="name"><a href="../sdk/IaModelOrderingCartState/IaModelOrderingCartState.html">IaModelOrderingCartState</a></span><span class="signature">({<span class="parameter" id="-param-totalAmountInCart"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">totalAmountInCart</span>, </span><span class="parameter" id="-param-clientOrderIDs"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">clientOrderIDs</span></span>})</span>
+          <span class="name"><a href="../sdk/IaModelOrderingCartState/IaModelOrderingCartState.html">IaModelOrderingCartState</a></span><span class="signature">({<span class="parameter" id="param-totalAmountInCart"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">totalAmountInCart</span>, </span><span class="parameter" id="param-clientOrderIDs"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">clientOrderIDs</span>, </span><span class="parameter" id="param-totalProducts"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">totalProducts</span>, </span><span class="parameter" id="param-totalPrescriptions"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">totalPrescriptions</span>, </span><span class="parameter" id="param-products"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../sdk/IaModelOrderingCartProduct-class.html">IaModelOrderingCartProduct</a></span>&gt;</span>?</span> <span class="parameter-name">products</span></span>})</span>
         </dt>
         <dd>
           Constructs a new instance of the <a href="../sdk/IaModelOrderingCartState-class.html">IaModelOrderingCartState</a> object.
@@ -102,6 +102,19 @@
 
 </dd>
 
+        <dt id="products" class="property">
+  <span class="name"><a href="../sdk/IaModelOrderingCartState/products.html">products</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../sdk/IaModelOrderingCartProduct-class.html">IaModelOrderingCartProduct</a></span>&gt;</span>?</span>
+  
+
+</dt>
+<dd>
+  Products in the cart with their amounts. Only reported on iOS, and <code>null</code> there when the SDK reports the cart
+without its details. Always <code>null</code> on Android.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="runtimeType" class="property inherited">
   <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/runtimeType.html">runtimeType</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Type-class.html">Type</a></span>
@@ -122,6 +135,30 @@
 </dt>
 <dd>
   Total number of items in cart (products + prescriptions, each unit counted individually).
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="totalPrescriptions" class="property">
+  <span class="name"><a href="../sdk/IaModelOrderingCartState/totalPrescriptions.html">totalPrescriptions</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span>
+  
+
+</dt>
+<dd>
+  Number of prescriptions in the cart. Only reported on Android.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="totalProducts" class="property">
+  <span class="name"><a href="../sdk/IaModelOrderingCartState/totalProducts.html">totalProducts</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span>
+  
+
+</dt>
+<dd>
+  Number of products in the cart. Only reported on Android.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>

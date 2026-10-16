@@ -64,10 +64,12 @@ with any client setup.</p>
 <p>The library is supported on both of the major mobile operating systems, with constraints noted below:</p>
 <h3 id="android">Android</h3>
 <ul>
-<li>Minimum SDK Version: <code>30</code></li>
+<li>Minimum SDK Version: <code>27</code> (Android 8.1), or <code>30</code> (Android 11) with <code>ia_cardlink</code>, like the native CardLink module</li>
 <li>Target SDK Version: <code>36</code></li>
 <li>Kotlin <code>2.1.0</code></li>
 <li>Gradle <code>8.12.3</code></li>
+<li>The inline components (<code>IaCartButton</code>, <code>IaProductGrid</code>) need the app's activity to be a <code>ComponentActivity</code>, such as
+<code>FlutterFragmentActivity</code>.</li>
 </ul>
 <h3 id="ios">iOS</h3>
 <ul>
@@ -202,7 +204,8 @@ dependencies:
       path: modules/ia_cardlink
 </code></pre>
 <p>After implementing the modules with the <code>pubspec.yaml</code> file,
-it's public API declaration object needs to be instantiated, after which it can be forwarded to the <code>register</code> method:</p>
+it's public API declaration object needs to be instantiated, after which it can be forwarded to the <code>register</code> method.
+Register all modules in one call, before <code>initialize</code>: the Android SDK only starts the modules registered before it initializes.</p>
 <pre class="language-dart"><code class="language-dart">import 'package:appsdk_v2_flutter_plugin/sdk.dart';
 import 'package:ia_cardlink/ia_cardlink.dart';
 
@@ -226,6 +229,44 @@ can be accessed from the <code>IaSdk.instance</code> object by accessing it's in
 IaSdk.instance.cardLink;
 </code></pre>
 <p>For the list of available modules, please visit the <a href="https://github.com/ihreapotheken/IA-SDK-Flutter">modules</a> directory.</p>
+<h2 id="5-demo-app-deployment">5. Demo App Deployment</h2>
+<hr>
+<p>The example app is distributed to testers through Firebase App Distribution (Android) and TestFlight (iOS), by the
+deploy scripts or the <a href=".github/workflows/demo_app_deploy.yml">Demo App Deploy</a> workflow:</p>
+<pre class="language-bash"><code class="language-bash">sh ./scripts/deploy-demo.sh           # Android and iOS
+sh ./scripts/deploy-demo-android.sh   # Android only
+sh ./scripts/deploy-demo-ios.sh       # iOS only
+</code></pre>
+<p>The scripts take no arguments. Environment variables, set in front of the command, select what's deployed:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Values</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IA_FLAVOR</code></td>
+<td>The <a href="example/README.md#flavors">example app flavor</a>: <code>demo</code> or <code>singleEntryPoint</code></td>
+<td><code>demo</code></td>
+</tr>
+<tr>
+<td><code>IA_SERVER_ENV</code></td>
+<td>The backend: <code>development</code>, <code>staging</code> or <code>production</code></td>
+<td><code>staging</code></td>
+</tr>
+</tbody>
+</table>
+<pre class="language-bash"><code class="language-bash">IA_FLAVOR=singleEntryPoint sh ./scripts/deploy-demo.sh
+IA_SERVER_ENV=production sh ./scripts/deploy-demo-android.sh
+IA_FLAVOR=singleEntryPoint IA_SERVER_ENV=production sh ./scripts/deploy-demo-ios.sh
+</code></pre>
+<p>Every flavor is delivered as the same app, with the same signing and the same Firebase and TestFlight app. Only the
+launcher name tells them apart.</p>
+<p>On GitHub, run the Demo App Deploy workflow and choose the platform and the flavor. A pushed tag deploys the <code>demo</code>
+flavor to both platforms.</p>
 <hr>
 <p>For further information, please see the
 <a href="https://ihreapotheken.github.io/docs/appsdk/flutter">API reference</a>

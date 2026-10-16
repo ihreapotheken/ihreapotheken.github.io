@@ -66,11 +66,15 @@
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">IaBase() {
-  IaBaseCallbacks._instance;
+  IaBaseCallbacks._ensureSharedChannelHandler();
+  &#47;&#47; Modules share their callbacks between instances and create them lazily; reading them registers the handlers.
+  callbacks;
   final moduleChannelId = IaBaseMethods._channelId + &#39;&#47;${module.name}&#39;;
   final moduleMethodChannel = MethodChannel(moduleChannelId);
-  moduleMethodChannel.invokeMethod(&#39;register&#39;).catchError(
-    (e) {
+  nativeRegistration = moduleMethodChannel.invokeMethod&lt;void&gt;(&#39;register&#39;);
+  &#47;&#47; Logged here too, since a module that&#39;s never passed to IaSdk.register has no one awaiting the result.
+  nativeRegistration.catchError(
+    (Object e) {
       debugPrint(&#39;Error registering ${module.name} module: $e&#39;);
     },
   );

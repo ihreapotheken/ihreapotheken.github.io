@@ -56,6 +56,8 @@
     
 <section class="desc markdown">
   <p>Method and property definitions for the ia.de AppSDK Over-the-Counter service.</p>
+<p>Methods documented as "Only supported on iOS" or "Only supported on Android" throw a
+<a href="https://api.flutter.dev/flutter/services/MissingPluginException-class.html">MissingPluginException</a> on the other platform. Callbacks and streams with such a note never fire there.</p>
 </section>
 
 
@@ -136,6 +138,18 @@
 
 </dd>
 
+        <dt id="nativeRegistration" class="property inherited">
+  <span class="name"><a href="../sdk/IaBase/nativeRegistration.html">nativeRegistration</a></span>
+  <span class="signature">&#8596; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  
+
+</dt>
+<dd class="inherited">
+  Registration of the module with its native plugin, started when the module is created.
+  <div class="features"><span class="feature">late</span><span class="feature">final</span><span class="feature">inherited</span></div>
+
+</dd>
+
         <dt id="runtimeType" class="property inherited">
   <span class="name"><a href="https://api.flutter.dev/flutter/dart-core/Object/runtimeType.html">runtimeType</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Type-class.html">Type</a></span>
@@ -157,9 +171,22 @@
       id="instance-methods">
     <h2>Methods</h2>
     <dl class="callables">
+        <dt id="clearProductGridCache" class="callable">
+  <span class="name"><a href="../sdk/IaBaseOverTheCounter/clearProductGridCache.html">clearProductGridCache</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Clears the cached products of product grids, so they're loaded again the next time they're shown.
+  
+
+</dd>
+
         <dt id="launchProductSearchRoute" class="callable">
-  <span class="name"><a href="../sdk/IaBaseOverTheCounter/launchProductSearchRoute.html">launchProductSearchRoute</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  <span class="name"><a href="../sdk/IaBaseOverTheCounter/launchProductSearchRoute.html">launchProductSearchRoute</a></span><span class="signature">(<wbr>{<span class="parameter" id="launchProductSearchRoute-param-focusesOnAppear"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">focusesOnAppear</span></span>})
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
   </span>
   
 

@@ -70,13 +70,18 @@
   <p>Notifier for CardLink lifecycle and interaction events.</p>
 <p>Consolidates various events into a single stream:</p>
 <ul>
-<li><a href="../../sdk/IaCardLinkEvent.html">IaCardLinkEvent.willExit</a>: CardLink will close</li>
-<li><a href="../../sdk/IaCardLinkEvent.html">IaCardLinkEvent.willStartScanning</a>: NFC scanning is about to start</li>
+<li><a href="../../sdk/IaCardLinkEvent.html">IaCardLinkEvent.willExit</a>: CardLink has closed. It's reported once CardLink is gone.</li>
+<li><a href="../../sdk/IaCardLinkEvent.html">IaCardLinkEvent.willStartScanning</a>: NFC scanning is about to start. Only reported on iOS.</li>
 <li><a href="../../sdk/IaCardLinkEvent.html">IaCardLinkEvent.failedToInitialize</a>: Initialization failed</li>
-<li><a href="../../sdk/IaCardLinkEvent.html">IaCardLinkEvent.goToCart</a>: User requested to go to cart</li>
+<li><a href="../../sdk/IaCardLinkEvent.html">IaCardLinkEvent.goToCart</a>: User requested to go to cart. Only reported on Android.</li>
 <li><a href="../../sdk/IaCardLinkEvent.html">IaCardLinkEvent.openTermsAndConditions</a>: User requested to view terms</li>
 <li><a href="../../sdk/IaCardLinkEvent.html">IaCardLinkEvent.cardSaved</a>: A card was saved</li>
+<li><a href="../../sdk/IaCardLinkEvent.html">IaCardLinkEvent.finished</a>: CardLink closed with a result (Android), see <a href="../../sdk/IaBaseCardLink/resultListener.html">resultListener</a></li>
 </ul>
+<p>On iOS, CardLink flows the SDK starts itself (for example from the "redeem prescription" screen) report
+consent, session, prescription (see <a href="../../sdk/IaBaseCardLink/prescriptionsRedeemedListener.html">prescriptionsRedeemedListener</a>), saved-card, scanning, error and analytics
+events too. Their <a href="../../sdk/IaCardLinkEvent.html">IaCardLinkEvent.willExit</a> isn't reported, because the SDK closes and reopens them itself.
+Their <a href="../../sdk/IaCardLinkEvent.html">IaCardLinkEvent.openTermsAndConditions</a> is, as the SDK only closes CardLink for it.</p>
 <p>Usage:</p>
 <pre class="language-dart"><code class="language-dart">eventListener.stream.listen((event) {
   switch (event) {

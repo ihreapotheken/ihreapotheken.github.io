@@ -54,7 +54,7 @@
 
     <section class="multi-line-signature">
       
-<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
 <span class="name ">finish</span>(<wbr>)
 
       
@@ -63,7 +63,9 @@
     
 <section class="desc markdown">
   <p>Programmatically finishes the active CardLink session.</p>
-<p>Note: Only supported on iOS.</p>
+<p>Completes right away when no CardLink screen is shown. Right after <a href="../../sdk/IaBaseCardLink/launch.html">launch</a>, CardLink signs in before it shows
+anything; <code>finish</code> has no effect then, and CardLink opens afterwards.</p>
+<p>Note: Only has an effect on iOS.</p>
 </section>
 
 

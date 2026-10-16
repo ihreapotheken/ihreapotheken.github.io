@@ -99,7 +99,10 @@
 
 </dt>
 <dd>
-  <p>CardLink will exit/close.</p>
+  <p>CardLink has closed.</p>
+<p>It's reported once CardLink is gone, on Android when its last screen has closed. When the user continues from
+the saved cards screen into the scan flow on Android, the SDK can close the saved cards screen before the scan
+flow opens. It's then reported for both.</p>
   
 
 </dd>
@@ -112,6 +115,7 @@
 </dt>
 <dd>
   <p>NFC scanning is about to start.</p>
+<p>Note: Only reported on iOS.</p>
   
 
 </dd>
@@ -136,6 +140,7 @@
 </dt>
 <dd>
   <p>User requested to go to cart.</p>
+<p>Note: Only reported on Android. The iOS 2.9.0 SDK never sends this action.</p>
   
 
 </dd>
@@ -159,7 +164,22 @@
 
 </dt>
 <dd>
-  <p>A card (CAN code) was saved.</p>
+  <p>A card (CAN code) was saved. The saved cards are reported through <code>savedCardsListener</code>.</p>
+  
+
+</dd>
+
+            <dt id="finished" class="constant">
+    <span class="name ">finished</span>
+  <span class="signature">&#8594; const <a href="../sdk/IaCardLinkEvent.html">IaCardLinkEvent</a></span>
+  
+
+</dt>
+<dd>
+  <p>CardLink closed with a result, reported through <code>resultListener</code>.</p>
+<p>The saved cards flow only reports it when the backend has card saving turned off, as the SDK then opens the
+CardLink flow instead. Its saved cards screen returns no result.</p>
+<p>Note: Only reported on Android.</p>
   
 
 </dd>
