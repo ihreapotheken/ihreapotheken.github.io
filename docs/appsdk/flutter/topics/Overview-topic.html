@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="Public API Overview topic docs, for the Dart programming language.">
+  <title>Public API Overview topic - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">appsdk_v2_flutter_plugin</a></li>
+    <li class="self-crumb">Public API Overview topic</li>
+  </ol>
+  <div class="self-name">Public API Overview</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div id="dartdoc-main-content" class="main-content">
+  <h1><span class="kind-category">Public API Overview</span> topic</h1>
+  
+<section class="desc markdown">
+  <p>This document provides a short overview of everything available to the host app. For details, see the
+<a href="https://ihreapotheken.github.io/docs/appsdk/flutter">API reference</a>.</p>
+<p>Functions marked iOS only or Android only throw a <code>MissingPluginException</code> on the other platform. Callbacks and
+streams marked this way are never called on the other platform.</p>
+<h2 id="appsdk_v2_flutter_plugin-core">appsdk_v2_flutter_plugin (core)</h2>
+<h3 id="setup-and-initialization">Setup and initialization</h3>
+<ul>
+<li><code>IaSdk.instance.register(modules:)</code> - Registers the module packages you use</li>
+<li><code>IaSdk.instance.initialize(config:)</code> - Initializes the SDK, see <a href="Initialization-topic.html">Initialization</a></li>
+<li><code>IaSdkConfiguration</code> - Configuration passed to <code>initialize</code> (accessKey, clientId, etc.)</li>
+<li><code>IaSdk.instance.getInitializationState()</code> - Returns the current initialization state</li>
+<li><code>IaSdk.instance.isInitialized()</code> - Returns whether the SDK is initialized</li>
+<li><code>IaSdk.instance.initializationStateListener</code> - Stream of initialization state changes</li>
+<li><code>IaSdk.instance.getEnvironment()</code> - Returns the current server environment</li>
+<li><code>IaSdk.instance.cleanCache(initialization:prerequisites:)</code> - Clears cached initialization and prerequisites data (iOS only)</li>
+</ul>
+<h3 id="module-accessors">Module accessors</h3>
+<ul>
+<li><code>IaSdk.instance.overTheCounter</code> - Product search module, from <code>ia_over_the_counter</code></li>
+<li><code>IaSdk.instance.ordering</code> - Cart and checkout module, from <code>ia_ordering</code></li>
+<li><code>IaSdk.instance.pharmacy</code> - Pharmacy module, from <code>ia_pharmacy</code></li>
+<li><code>IaSdk.instance.prescription</code> - Prescription module, from <code>ia_prescription</code></li>
+<li><code>IaSdk.instance.cardLink</code> - CardLink module, from <code>ia_cardlink</code></li>
+</ul>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li><code>IaSdk.instance.launchPrerequisiteFlow()</code> - Runs the prerequisites explicitly (optional)</li>
+<li><code>IaSdk.instance.isPrerequisiteFlowCompleted()</code> - Returns whether the prerequisites are completed (Android only)</li>
+<li><code>IaSdk.instance.resetPrerequisites()</code> - Resets the prerequisites, including the selected pharmacy</li>
+<li><code>IaSdk.instance.resetLegalDisclaimer()</code> - Resets the accepted legal documents (iOS only)</li>
+<li><code>IaSdk.instance.setIsOnboardingShown(isOnboardingShown:)</code> - Sets whether onboarding was shown (iOS only)</li>
+</ul>
+<h3 id="screens">Screens</h3>
+<ul>
+<li><code>IaSdk.instance.launchStartRoute()</code> - Shows the <a href="StartScreen-topic.html">Start Screen</a></li>
+<li><code>IaSdk.instance.launchApofinder(isCancellable:)</code> - Shows the <a href="ApofinderScreen-topic.html">Apofinder Screen</a></li>
+<li><code>IaSdk.instance.finishAllActivities()</code> - Closes all SDK screens</li>
+<li><code>IaSdkPlatformView(viewId:)</code> - Shows an SDK screen inside your own UI, see <a href="Presentation-topic.html">Presentation</a></li>
+</ul>
+<h3 id="user-data">User data</h3>
+<ul>
+<li><code>IaSdk.instance.setGuestUserData(...)</code> - Sets the user's personal data, used in checkout</li>
+<li><code>IaSdk.instance.setUserBillingAddress(...)</code> - Sets the billing address, used in checkout</li>
+<li><code>IaSdk.instance.setUserDeliveryAddress(...)</code> - Sets the delivery address, used in checkout</li>
+<li><code>IaSdk.instance.clearUserBillingAddress()</code> - Removes the billing address</li>
+<li><code>IaSdk.instance.clearUserDeliveryAddress()</code> - Removes the delivery address</li>
+<li><code>IaSdk.instance.logout()</code> - Resets the user data and the prerequisites</li>
+<li><code>IaSdk.instance.deleteUser()</code> - Deletes the user data stored on the device (iOS only)</li>
+<li><code>IaSdk.instance.getUserId()</code> - Returns the SDK's identifier for the current user (iOS only)</li>
+</ul>
+<h3 id="settings">Settings</h3>
+<ul>
+<li><code>IaSdk.instance.setShouldShowMascotIllustrations(shouldShowMascotIllustrations:)</code> - Shows or hides the mascot illustrations (iOS only)</li>
+<li><code>IaSdk.instance.setAnalyticsConsent(consent:)</code> - Sets the user's analytics consent (Android only)</li>
+<li><code>IaSdk.instance.setHapticFeedbackEnabled(isEnabled:)</code> - Turns haptic feedback on or off (Android only)</li>
+</ul>
+<h3 id="callbacks-and-streams">Callbacks and streams</h3>
+<p>See <a href="Interaction-topic.html">SDK Interaction</a>.</p>
+<ul>
+<li><code>IaSdk.instance.onSdkWillNavigateToTarget</code> - Lets your app handle SDK navigation, e.g. to the cart</li>
+<li><code>IaSdk.instance.onApofinderDidChangePharmacy</code> - Called when the user selects a pharmacy in Apofinder</li>
+<li><code>IaSdk.instance.onSdkBackAction</code> - Decides whether an SDK screen may close on back (Android only)</li>
+<li><code>IaSdk.instance.analyticsEventListener</code> - Stream of analytics events (Android only)</li>
+</ul>
+<h3 id="debugging">Debugging</h3>
+<ul>
+<li><code>IaSdk.instance.presentLogs()</code> - Shows the SDK's log viewer</li>
+<li><code>IaSdk.instance.exportLogs()</code> - Writes the SDK's logs to a file and returns its path (Android only)</li>
+<li><code>IaSdk.instance.logMessageListener</code> - Stream of SDK log messages (iOS only)</li>
+<li><code>IaSdk.instance.removeAllCachedResponses()</code> - Removes the cached images (iOS only)</li>
+</ul>
+<h2 id="ia_over_the_counter">ia_over_the_counter</h2>
+<ul>
+<li><code>IaModuleOverTheCounter()</code> - The module, pass it to <code>register</code></li>
+<li><code>launchProductSearchRoute(focusesOnAppear:)</code> - Shows the <a href="ProductSearchScreen-topic.html">Product Search Screen</a></li>
+<li><code>clearProductGridCache()</code> - Clears the cached products of product grids (iOS only)</li>
+<li><code>IaProductGrid(type:)</code> - Inline component that shows a grid of products</li>
+</ul>
+<h2 id="ia_ordering">ia_ordering</h2>
+<ul>
+<li><code>IaModuleOrdering()</code> - The module, pass it to <code>register</code></li>
+<li><code>launchCartScreen()</code> - Shows the <a href="CartScreen-topic.html">Cart Screen</a></li>
+<li><code>transferPrescriptions(...)</code> - Adds prescription images, PDFs or eRezept codes to the cart</li>
+<li><code>clearCart()</code> - Removes all products and prescriptions from the cart</li>
+<li><code>getCartDetails(...)</code> - Returns the current cart details (iOS only)</li>
+<li><code>getCartState(...)</code> - Returns the current cart state (iOS only)</li>
+<li><code>deleteOrderHistory()</code> - Deletes the order history (iOS only)</li>
+<li><code>orderingDidUpdateCartListener</code> - Stream of cart updates</li>
+<li><code>orderingDidFinishOrderListener</code> - Stream of finished orders</li>
+<li><code>IaCartButton()</code> - Inline component, a button with the number of items in the cart that opens the cart</li>
+</ul>
+<h2 id="ia_pharmacy">ia_pharmacy</h2>
+<ul>
+<li><code>IaModulePharmacy()</code> - The module, pass it to <code>register</code></li>
+<li><code>launchPharmacyDetails()</code> - Shows the <a href="PharmacyScreen-topic.html">Pharmacy Screen</a></li>
+<li><code>setPharmacyId(pharmacyId)</code> - Sets the pharmacy, after <code>initialize</code></li>
+<li><code>savePharmacyId(pharmacyId)</code> - Saves the pharmacy without loading it, before <code>initialize</code> (iOS only)</li>
+<li><code>getPharmacyId()</code> - Returns the selected pharmacy ID</li>
+<li><code>clearPharmacyId()</code> - Clears the selected pharmacy and empties the cart</li>
+<li><code>getPharmacy(...)</code> - Returns the details of the selected pharmacy (iOS only)</li>
+</ul>
+<h2 id="ia_prescription">ia_prescription</h2>
+<ul>
+<li><code>IaModulePrescription()</code> - The module, pass it to <code>register</code></li>
+<li><code>launchRedeemPrescriptionScreen()</code> - Shows the <a href="RedeemPrescriptionScreen-topic.html">Redeem Prescription Screen</a></li>
+<li><code>launchPrescriptionScanner(type)</code> - Shows the <a href="PrescriptionScannerScreen-topic.html">Prescription Scanner Screen</a> (iOS only)</li>
+<li><code>setScannerCameraState(...)</code> - Controls the scanner's camera and flashlight (iOS only)</li>
+<li><code>scannerCameraErrorListener</code> - Stream of scanner camera errors (iOS only)</li>
+<li><code>onPrescriptionPhotoScanned</code> - Lets your app take over a photographed prescription</li>
+<li><code>onEPrescriptionScanned</code> - Lets your app take over a scanned e-prescription</li>
+</ul>
+<h2 id="ia_cardlink">ia_cardlink</h2>
+<ul>
+<li><code>IaModuleCardLink()</code> - The module, pass it to <code>register</code></li>
+<li><code>launch(...)</code> - Starts a CardLink flow</li>
+<li><code>finish()</code> - Finishes the active CardLink session (iOS only)</li>
+<li><code>getSavedCardList(userId)</code> - Returns the user's saved cards</li>
+<li><code>getSavedCards(userId)</code> - Returns the user's saved cards as JSON</li>
+<li><code>deleteCard(...)</code> - Deletes a saved card</li>
+<li><code>updateCard(...)</code> - Replaces the details of a saved card (Android only)</li>
+<li><code>reorderSavedCards(...)</code> - Changes the order of saved cards (Android only)</li>
+<li><code>deleteAllCards()</code> - Deletes all saved cards</li>
+<li><code>deleteAllUserRelatedData()</code> - Deletes all CardLink user data</li>
+<li><code>getVersion()</code> - Returns the CardLink SDK version</li>
+<li><code>getEnvironment()</code> - Returns the CardLink environment</li>
+<li><code>getLogFilePath()</code> - Returns the path of the CardLink log file</li>
+<li><code>setHostAppLogFilePath(path)</code> - Sets your app's log file, attached to CardLink problem reports</li>
+<li><code>setMocks(mocks)</code> - Simulates CardLink backend responses, for testing (iOS only)</li>
+<li><code>eventListener</code> - Stream of CardLink events</li>
+<li><code>consentEventListener</code> - Stream of consent accepted or declined events</li>
+<li><code>sessionCreatedListener</code> - Stream of created CardLink sessions</li>
+<li><code>prescriptionsRedeemedListener</code> - Stream of redeemed prescriptions</li>
+<li><code>savedCardsListener</code> - Stream of saved cards</li>
+<li><code>analyticsEventListener</code> - Stream of CardLink analytics events</li>
+<li><code>consentPhoneNumberListener</code> - Stream of the phone number entered with the consent (iOS only)</li>
+<li><code>initializationErrorListener</code> - Stream of CardLink initialization errors</li>
+<li><code>resultListener</code> - Stream of CardLink results (Android only)</li>
+</ul>
+</section>
+
+
+
+  <section class="summary offset-anchor" id="classes">
+    <h2>Classes</h2>
+    <dl>
+      <dt id="IaSdk">
+  <span class="name "><a href="../sdk/IaSdk-class.html">IaSdk</a></span> 
+    <span class="category initialization cp-0 linked" title="This is part of the Initialization topic."><a href="../topics/Initialization-topic.html">Initialization</a></span>
+    <span class="category apofinder-screen cp-3 linked" title="This is part of the Apofinder Screen topic."><a href="../topics/ApofinderScreen-topic.html">Apofinder&nbsp;Screen</a></span>
+    <span class="category sdk-interaction cp-5 linked" title="This is part of the SDK Interaction topic."><a href="../topics/Interaction-topic.html">SDK&nbsp;Interaction</a></span>
+    <span class="category public-api-overview cp-6 linked" title="This is part of the Public API Overview topic."><a href="../topics/Overview-topic.html">Public&nbsp;API&nbsp;Overview</a></span>
+    <span class="category start-screen cp-11 linked" title="This is part of the Start Screen topic."><a href="../topics/StartScreen-topic.html">Start&nbsp;Screen</a></span>
+
+</dt>
+<dd>
+  Main entrypoint for the ia.de AppSDK services and features.
+</dd>
+
+    </dl>
+  </section>
+
+
+
+
+
+
+
+
+</div> <!-- /.main-content -->
+<div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+  <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">appsdk_v2_flutter_plugin</a></li>
+    <li class="self-crumb">Public API Overview topic</li>
+</ol>
+
+  <h5><span class="package-name">appsdk_v2_flutter_plugin</span> <span class="package-kind">package</span></h5>
+  <ol>
+      <li class="section-title">Topics</li>
+        <li><a href="../topics/Overview-topic.html">Public&nbsp;API&nbsp;Overview</a></li>
+        <li><a href="../topics/Initialization-topic.html">Initialization</a></li>
+        <li><a href="../topics/Presentation-topic.html">Presentation</a></li>
+        <li><a href="../topics/Interaction-topic.html">SDK&nbsp;Interaction</a></li>
+        <li><a href="../topics/Appearance-topic.html">Appearance</a></li>
+        <li><a href="../topics/StartScreen-topic.html">Start&nbsp;Screen</a></li>
+        <li><a href="../topics/ApofinderScreen-topic.html">Apofinder&nbsp;Screen</a></li>
+        <li><a href="../topics/ProductSearchScreen-topic.html">Product&nbsp;Search&nbsp;Screen</a></li>
+        <li><a href="../topics/CartScreen-topic.html">Cart&nbsp;Screen</a></li>
+        <li><a href="../topics/PharmacyScreen-topic.html">Pharmacy&nbsp;Screen</a></li>
+        <li><a href="../topics/RedeemPrescriptionScreen-topic.html">Redeem&nbsp;Prescription&nbsp;Screen</a></li>
+        <li><a href="../topics/PrescriptionScannerScreen-topic.html">Prescription&nbsp;Scanner&nbsp;Screen</a></li>
+      <li class="section-title">Libraries</li>
+      <li><a href="../sdk/">sdk</a></li>
+</ol>
+
+</div>
+<div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  <h5>Public API Overview topic</h5>
+  <ol>
+
+    <li class="section-title"><a href="../topics/Overview-topic.html#classes">Classes</a></li>
+      <li><a href="../sdk/IaSdk-class.html">IaSdk</a></li>
+
+
+
+
+
+
+
+
+
+</ol>
+
+</div>
+<!--/sidebar-offcanvas-right-->
+</main>
+<footer>
+  <span class="no-break">
+    appsdk_v2_flutter_plugin
+      0.0.1
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

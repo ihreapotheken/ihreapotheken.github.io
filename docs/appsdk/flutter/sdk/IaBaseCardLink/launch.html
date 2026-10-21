@@ -91,7 +91,9 @@
 <li><code>phoneNumber</code>: User's phone number.</li>
 <li><code>userId</code>: User identifier for card storage.</li>
 <li><code>canCode</code>: Optional pre-filled CAN code.</li>
-<li><code>cardName</code>: Optional name for the card being saved.</li>
+<li><code>cardName</code>: Optional name of a saved card to start with, which must match the name of one of the user's
+saved cards. Leave it <code>null</code> to scan a new card. On Android, a set name always starts with a saved card,
+even when no saved card has that name, so CardLink skips the consent screen and never offers to save the card.</li>
 <li><code>primaryColor</code>: Optional primary UI color (as integer ARGB value).</li>
 <li><code>buttonsColor</code>: Optional buttons UI color (as integer ARGB value).</li>
 <li><code>textLinkColor</code>: Optional text link UI color (as integer ARGB value).</li>
@@ -100,7 +102,8 @@ On iOS CardLink uses the SDK-wide color palette. Passing any of these colors rep
 closes, with SDK defaults for the palette colors not passed. Without colors the palette stays unchanged.</li>
 <li><code>environment</code>: Optional CardLink environment. When <code>null</code>, the environment <code>IaSdk</code> was initialized with
 is used. On iOS, passing it also switches the environment of the whole SDK.</li>
-<li><code>saveCardEnabled</code>: Optional flag to enable card saving (defaults to true).</li>
+<li><code>saveCardEnabled</code>: Optional flag to enable card saving (defaults to true). CardLink only offers to save the
+scanned card when saving cards is also enabled in the CMS, and on Android only when no <code>cardName</code> is passed.</li>
 <li><code>finishAction</code>: Determines what happens with prescriptions after NFC scanning. Only used on iOS, where
 <a href="../../sdk/IaCardLinkFinishAction.html">IaCardLinkFinishAction.uploadPrescriptions</a> needs the Ordering module, an API key entitled to ordering, and
 the SDK's prerequisites to have run in the current app session. On Android

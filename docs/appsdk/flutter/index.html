@@ -43,15 +43,21 @@
   <div id="dartdoc-main-content" class="main-content">
       
 <section class="desc markdown">
-  <h1 id="appsdk-flutter-plugin">AppSDK Flutter Plugin</h1>
-<p>Flutter <a href="https://flutter.dev/to/develop-plugins">Plugin</a> project implemented with the ia.de AppSDK services.</p>
-<h2 id="1-general-info">1. General Info</h2>
-<hr>
-<p>The plugin implementation is based on the native AppSDK libraries developed by the ia.de team with Kotlin and Swift.</p>
-<p>These native libraries offer both checkout services as well as view components in order to ensure seamless integration
-with any client setup.</p>
+  <h1 id="ia-sdk-flutter-plugin">IA SDK Flutter Plugin</h1>
+<p>IA SDK Flutter is a Flutter plugin that helps integrate IhreApotheken into your app by providing plug-and-play UI and communication with backend services.</p>
+<p>The plugin is a thin wrapper around the native IA SDKs for <a href="https://github.com/ihreapotheken/IA-SDK-iOS">iOS</a> and <a href="https://github.com/ihreapotheken/IA-SDK-Android">Android</a>. It exposes their functionality and screens to Dart.</p>
+<p>Like the native SDKs, the plugin is split into packages:</p>
+<ul>
+<li><strong>appsdk_v2_flutter_plugin</strong>: Core package, required. Legal, onboarding, start screen, Apofinder (pharmacy search with list and map).</li>
+<li><strong>ia_over_the_counter</strong>: Product search, product details, inquiry.</li>
+<li><strong>ia_ordering</strong>: Cart, checkout, payment.</li>
+<li><strong>ia_pharmacy</strong>: Pharmacy details.</li>
+<li><strong>ia_prescription</strong>: Prescription scanner.</li>
+<li><strong>ia_cardlink</strong>: Scanning prescriptions from electronic health cards.</li>
+</ul>
+<p>To use IA SDK, you will need an API key and Client ID. The API key is bound to specific app Bundle ID(s) / Application ID(s) and comes with a set of entitlements. Each entitlement enables access to certain features or services within the SDK.</p>
 <p>Public API Reference: <a href="https://ihreapotheken.github.io/docs/appsdk/flutter">https://ihreapotheken.github.io/docs/appsdk/flutter</a></p>
-<h2 id="2-developer-setup">2. Developer Setup</h2>
+<h2 id="1-developer-setup">1. Developer Setup</h2>
 <hr>
 <ul>
 <li><a href="https://docs.flutter.dev/get-started/install">Flutter SDK</a> 3.30.0 and up</li>
@@ -59,7 +65,7 @@ with any client setup.</p>
 <li><a href="https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-app-developers">Swift Package Manager</a> Flutter SDK Support</li>
 <li><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">Github Token</a> for native library access</li>
 </ul>
-<h2 id="3-platform-support">3. Platform Support</h2>
+<h2 id="2-platform-support">2. Platform Support</h2>
 <hr>
 <p>The library is supported on both of the major mobile operating systems, with constraints noted below:</p>
 <h3 id="android">Android</h3>
@@ -77,13 +83,23 @@ with any client setup.</p>
 <li>Xcode: <code>16.0</code></li>
 <li>Swift <code>5.9</code></li>
 </ul>
-<h2 id="4-client-setup">4. Client Setup</h2>
+<h2 id="3-client-setup">3. Client Setup</h2>
 <hr>
 <p>For official reference, please see
 <a href="https://docs.flutter.dev/packages-and-plugins/using-packages">the Flutter SDK documentation</a>
 on using Flutter plugins.</p>
-<h3 id="41-add-the-dependency-to-the-pubspecyaml-file">4.1. Add the dependency to the <code>pubspec.yaml</code> file</h3>
-<p>The library is accessed from Github as in below example:</p>
+<h3 id="31-add-the-dependencies-to-the-pubspecyaml-file">3.1. Add the dependencies to the <code>pubspec.yaml</code> file</h3>
+<p>Add the core package, <code>appsdk_v2_flutter_plugin</code>, and the module packages you need. All packages are fetched from GitHub;
+the modules live in the <a href="https://github.com/ihreapotheken/IA-SDK-Flutter/tree/main/modules">modules</a> directory.</p>
+<div class="markdown-alert markdown-alert-important">
+<p class="markdown-alert-title">Important</p>
+<p>Add only the module packages that you will use and for which your API key has entitlements.</p>
+</div>
+<div class="markdown-alert markdown-alert-important">
+<p class="markdown-alert-title">Important</p>
+<p>Set <code>ref</code> to the latest version tag, not <code>main</code>, and use the same <code>ref</code> for the core package and all modules.
+The available tags are listed in <a href="https://github.com/ihreapotheken/IA-SDK-Flutter/tags">the package Github repository tags</a>.</p>
+</div>
 <pre class="language-yaml"><code class="language-yaml"># pubspec.yaml
 
 environment:
@@ -93,15 +109,41 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+
+  # Core package, required.
   appsdk_v2_flutter_plugin:
     git:
       url: https://github.com/ihreapotheken/IA-SDK-Flutter
       ref: main
+
+  # Module packages, optional. Add only the ones you need.
+  ia_over_the_counter:
+    git:
+      url: https://github.com/ihreapotheken/IA-SDK-Flutter
+      ref: main
+      path: modules/ia_over_the_counter
+  ia_ordering:
+    git:
+      url: https://github.com/ihreapotheken/IA-SDK-Flutter
+      ref: main
+      path: modules/ia_ordering
+  ia_pharmacy:
+    git:
+      url: https://github.com/ihreapotheken/IA-SDK-Flutter
+      ref: main
+      path: modules/ia_pharmacy
+  ia_prescription:
+    git:
+      url: https://github.com/ihreapotheken/IA-SDK-Flutter
+      ref: main
+      path: modules/ia_prescription
+  ia_cardlink:
+    git:
+      url: https://github.com/ihreapotheken/IA-SDK-Flutter
+      ref: main
+      path: modules/ia_cardlink
 </code></pre>
-<p>You may reference specific branch, tag, or commit hash by specifying the <code>ref</code> field.</p>
-<p>Version reference numbers can be found by reviewing
-<a href="https://github.com/ihreapotheken/IA-SDK-Flutter/tags">the package Github repository tags</a>.</p>
-<h3 id="42-ios-permissions">4.2. iOS Permissions</h3>
+<h3 id="32-ios-permissions">3.2. iOS Permissions</h3>
 <p>Add the following keys to your <code>Info.plist</code> file based on the modules you use:</p>
 <pre class="language-xml"><code class="language-xml">&lt;!-- Location permission - required for Apofinder (pharmacy finder) module --&gt;
 &lt;key&gt;NSLocationWhenInUseUsageDescription&lt;/key&gt;
@@ -159,80 +201,114 @@ dependencies:
 </tbody>
 </table>
 <p><strong>Note:</strong> The <code>com.apple.developer.nfc.readersession.iso7816.select-identifiers</code> key with the listed AIDs is required for CardLink to communicate with German health insurance cards (eGK) and related secure messaging protocols.</p>
-<h3 id="43-plugin-usage">4.3. Plugin usage</h3>
-<p>Methods and properties made available as public APIs implemented with the <code>IaSdk.instance</code> object.</p>
-<p>The client setup requires module registration and invocation of the <code>initialize</code> method for usage:</p>
+<h3 id="33-plugin-usage">3.3. Plugin usage</h3>
+<ol>
+<li>
+<p><strong>Set the app identifier</strong><br>
+The API key is linked to your app's identifier, so set it on both platforms:</p>
+<ul>
+<li>iOS: the bundle identifier, in the Runner target's Build Settings (<code>PRODUCT_BUNDLE_IDENTIFIER</code>).</li>
+<li>Android: the <code>applicationId</code>, in <code>android/app/build.gradle(.kts)</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Import the required packages</strong><br>
+<code>appsdk_v2_flutter_plugin</code> is mandatory, the module packages are optional. In this example we will be using product
+search from <code>ia_over_the_counter</code> and cart from <code>ia_ordering</code>.</p>
+</li>
+</ol>
 <pre class="language-dart"><code class="language-dart">import 'package:appsdk_v2_flutter_plugin/sdk.dart';
-
-Future&lt;void&gt; initIaSdk() {
-  await IaSdk.instance.register(
-    modules: [
-      // Described in the following section.
-    ],
-  );
-  final iaSdkConfig = IaSdkConfiguration(
-    accessKey: 'myAccessKey',
-    clientId: 'myClientId',
-    serverEnvironment: myServerEnvironment,
-  );
-  await IaSdk.instance.initialize(
-    config: iaSdkConfig,
-  );
-}
+import 'package:ia_over_the_counter/ia_over_the_counter.dart';
+import 'package:ia_ordering/ia_ordering.dart';
 </code></pre>
-<p>Each of the two methods are expected to only be invoked once during the application runtime.</p>
-<h3 id="44-module-registration">4.4. Module registration</h3>
-<p>Each of the individual native modules are available for installation from the
-<a href="https://github.com/ihreapotheken/IA-SDK-Flutter">modules</a> directory:</p>
-<pre class="language-yaml"><code class="language-yaml"># pubspec.yaml
-
-environment:
-  sdk: '&gt;=3.10.0'
-  flutter: '&gt;=3.30.0'
-
-dependencies:
-  flutter:
-    sdk: flutter
-  appsdk_v2_flutter_plugin:
-    git:
-      url: https://github.com/ihreapotheken/IA-SDK-Flutter
-      ref: main
-  ia_cardlink: # Example module dependency.
-    git:
-      url: https://github.com/ihreapotheken/IA-SDK-Flutter
-      ref: main
-      path: modules/ia_cardlink
+<ol start="3">
+<li><strong>Register modules</strong><br>
+The first step is to register all the modules you plan to use. This must be done before calling any other function
+or presenting any screens, so we recommend doing it right when the app starts.
+This step is required because modules can be interconnected. For example, registering <code>IaModuleOrdering</code> makes the
+<strong>Cart</strong> feature (from <code>ia_ordering</code>) internally available to the <strong>Product Search</strong> feature (from
+<code>ia_over_the_counter</code>), enabling features like a cart button on the search screen.
+Integrations and Apofinder are part of the core package and are always registered.</li>
+</ol>
+<pre class="language-dart"><code class="language-dart">await IaSdk.instance.register(
+  modules: [
+    IaModuleOverTheCounter(),
+    IaModuleOrdering(),
+  ],
+);
 </code></pre>
-<p>After implementing the modules with the <code>pubspec.yaml</code> file,
-it's public API declaration object needs to be instantiated, after which it can be forwarded to the <code>register</code> method.
-Register all modules in one call, before <code>initialize</code>: the Android SDK only starts the modules registered before it initializes.</p>
-<pre class="language-dart"><code class="language-dart">import 'package:appsdk_v2_flutter_plugin/sdk.dart';
-import 'package:ia_cardlink/ia_cardlink.dart';
-
-final cardLinkModule = IaModuleCardLink();
-
-Future&lt;void&gt; initIaSdk() {
-  await IaSdk.instance.register(
-    modules: [
-      cardLinkModule,
-    ],
-  );
-  
-  ...
-
-}
+<div class="markdown-alert markdown-alert-important">
+<p class="markdown-alert-title">Important</p>
+<p>Register all modules in one call, before <code>initialize</code>.</p>
+</div>
+<p>Registered modules are then available on <code>IaSdk.instance</code>, for example <code>IaSdk.instance.overTheCounter</code> and
+<code>IaSdk.instance.ordering</code>.</p>
+<ol start="4">
+<li><strong>Basic setup and initialize</strong><br>
+Next, enter your API key, client ID and other options you might need in <code>IaSdkConfiguration</code>, and pass it to
+<code>initialize</code>. This fetches all required data and enables your modules.</li>
+</ol>
+<pre class="language-dart"><code class="language-dart">await IaSdk.instance.initialize(
+  config: IaSdkConfiguration(
+    accessKey: 'ENTER YOUR API KEY HERE',
+    clientId: 'ENTER YOUR CLIENT ID HERE',
+    serverEnvironment: IaSdkConfigurationServerEnvironment.production,
+    initialization: const IaSdkConfigurationInitialization(
+      shouldShowIndicator: true,
+      prerequisites: IaPrerequisitesConfiguration(
+        runLegalIfNeeded: true,
+        runOnboardingIfNeeded: true,
+        runApofinderIfNeeded: true,
+      ),
+    ),
+  ),
+);
 </code></pre>
-<p>Once this is done, the module and it's respective methods and properties
-can be accessed from the <code>IaSdk.instance</code> object by accessing it's internal state:</p>
-<pre class="language-dart"><code class="language-dart">import 'package:appsdk_v2_flutter_plugin/sdk.dart';
-
-IaSdk.instance.cardLink;
-</code></pre>
-<p>For the list of available modules, please visit the <a href="https://github.com/ihreapotheken/IA-SDK-Flutter">modules</a> directory.</p>
-<h2 id="5-demo-app-deployment">5. Demo App Deployment</h2>
+<div class="markdown-alert markdown-alert-tip">
+<p class="markdown-alert-title">Tip</p>
+<p>To learn more about initialization, see <a href="topics/Initialization-topic.html">Initialization</a>.</p>
+</div>
+<h2 id="4-guides">4. Guides</h2>
+<p><a href="topics/Overview-topic.html">Public API Overview</a><br>
+<a href="topics/Initialization-topic.html">Initialization</a><br>
+<a href="topics/Presentation-topic.html">Presentation</a><br>
+<a href="topics/Appearance-topic.html">Appearance</a><br>
+<a href="topics/Interaction-topic.html">SDK Interaction</a></p>
+<h2 id="5-screens">5. Screens</h2>
+<p><a href="topics/StartScreen-topic.html">Start Screen</a><br>
+<a href="topics/ApofinderScreen-topic.html">Apofinder Screen</a><br>
+<a href="topics/CartScreen-topic.html">Cart Screen</a><br>
+<a href="topics/PharmacyScreen-topic.html">Pharmacy Screen</a><br>
+<a href="topics/ProductSearchScreen-topic.html">Product Search Screen</a><br>
+<a href="topics/PrescriptionScannerScreen-topic.html">Prescription Scanner Screen</a><br>
+<a href="topics/RedeemPrescriptionScreen-topic.html">Redeem Prescription Screen</a></p>
+<h2 id="6-example-projects">6. Example projects</h2>
+<p>The <a href="https://github.com/ihreapotheken/IA-SDK-Flutter/tree/main/example">example app</a> has two flavors:</p>
+<ul>
+<li><strong>demo</strong> (default): Internal demo app, used for testing all features of the plugin.</li>
+<li><strong>singleEntryPoint</strong>: Shows how to use the plugin in one of the most common scenarios, a host app that opens the SDK
+from a single screen.</li>
+</ul>
+<p>To run them with your own API key, Client ID and app identifier, see <a href="https://github.com/ihreapotheken/IA-SDK-Flutter/blob/main/example/README.md#environment-setup">Environment Setup</a> in the example app README.</p>
+<h2 id="7-legal">7. Legal</h2>
+<p>Legal documents, the same for all platforms:</p>
+<ul>
+<li><a href="https://github.com/ihreapotheken/IA-SDK-Flutter/blob/main/legal/Legal_Musterformulierungen.docx">Legal Musterformulierungen</a></li>
+<li><a href="https://github.com/ihreapotheken/IA-SDK-Flutter/blob/main/legal/Legal_Requirements.docx">Legal Requirements</a></li>
+</ul>
+<p>Third-party licenses:</p>
+<ul>
+<li><a href="https://github.com/ihreapotheken/IA-SDK-Flutter/blob/main/licenses/licenses.html">Flutter plugin</a></li>
+<li><a href="https://github.com/ihreapotheken/IA-SDK-iOS/blob/main/licenses.html">iOS SDK</a></li>
+<li><a href="https://github.com/ihreapotheken/IA-SDK-Android/blob/main/app/licenses/licenses.html">Android SDK</a></li>
+</ul>
+<h2 id="8-usage-and-testing-faq">8. Usage and Testing FAQ</h2>
+<p>For information on server environments, testing credentials, access requirements, and bug reporting guidelines,
+see the <a href="https://ihreapotheken.github.io/docs/appsdk/common/usage-and-testing">Usage and Testing documentation</a>.</p>
+<h2 id="9-demo-app-deployment-internal">9. Demo App Deployment (Internal)</h2>
 <hr>
 <p>The example app is distributed to testers through Firebase App Distribution (Android) and TestFlight (iOS), by the
-deploy scripts or the <a href=".github/workflows/demo_app_deploy.yml">Demo App Deploy</a> workflow:</p>
+deploy scripts or the <a href="https://github.com/ihreapotheken/IA-SDK-Flutter/blob/main/.github/workflows/demo_app_deploy.yml">Demo App Deploy</a> workflow:</p>
 <pre class="language-bash"><code class="language-bash">sh ./scripts/deploy-demo.sh           # Android and iOS
 sh ./scripts/deploy-demo-android.sh   # Android only
 sh ./scripts/deploy-demo-ios.sh       # iOS only
@@ -249,7 +325,7 @@ sh ./scripts/deploy-demo-ios.sh       # iOS only
 <tbody>
 <tr>
 <td><code>IA_FLAVOR</code></td>
-<td>The <a href="example/README.md#flavors">example app flavor</a>: <code>demo</code> or <code>singleEntryPoint</code></td>
+<td>The <a href="https://github.com/ihreapotheken/IA-SDK-Flutter/blob/main/example/README.md#flavors">example app flavor</a>: <code>demo</code> or <code>singleEntryPoint</code></td>
 <td><code>demo</code></td>
 </tr>
 <tr>
@@ -300,6 +376,19 @@ and <a href="https://ihreapotheken.github.io/docs/appsdk/common/usage-and-testin
 
     <h5 class="hidden-xs"><span class="package-name">appsdk_v2_flutter_plugin</span> <span class="package-kind">package</span></h5>
     <ol>
+      <li class="section-title">Topics</li>
+        <li><a href="topics/Overview-topic.html">Public&nbsp;API&nbsp;Overview</a></li>
+        <li><a href="topics/Initialization-topic.html">Initialization</a></li>
+        <li><a href="topics/Presentation-topic.html">Presentation</a></li>
+        <li><a href="topics/Interaction-topic.html">SDK&nbsp;Interaction</a></li>
+        <li><a href="topics/Appearance-topic.html">Appearance</a></li>
+        <li><a href="topics/StartScreen-topic.html">Start&nbsp;Screen</a></li>
+        <li><a href="topics/ApofinderScreen-topic.html">Apofinder&nbsp;Screen</a></li>
+        <li><a href="topics/ProductSearchScreen-topic.html">Product&nbsp;Search&nbsp;Screen</a></li>
+        <li><a href="topics/CartScreen-topic.html">Cart&nbsp;Screen</a></li>
+        <li><a href="topics/PharmacyScreen-topic.html">Pharmacy&nbsp;Screen</a></li>
+        <li><a href="topics/RedeemPrescriptionScreen-topic.html">Redeem&nbsp;Prescription&nbsp;Screen</a></li>
+        <li><a href="topics/PrescriptionScannerScreen-topic.html">Prescription&nbsp;Scanner&nbsp;Screen</a></li>
       <li class="section-title">Libraries</li>
       <li><a href="sdk/">sdk</a></li>
 </ol>

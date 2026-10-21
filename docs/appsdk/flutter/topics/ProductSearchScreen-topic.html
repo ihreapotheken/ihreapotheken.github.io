@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="Product Search Screen topic docs, for the Dart programming language.">
+  <title>Product Search Screen topic - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">appsdk_v2_flutter_plugin</a></li>
+    <li class="self-crumb">Product Search Screen topic</li>
+  </ol>
+  <div class="self-name">Product Search Screen</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div id="dartdoc-main-content" class="main-content">
+  <h1><span class="kind-category">Product Search Screen</span> topic</h1>
+  
+<section class="desc markdown">
+  <p>This screen serves as a starting point for product search. It offers following features:</p>
+<ul>
+<li><strong>Search screen:</strong> Search bar with list of products, allows filtering and sorting.</li>
+<li><strong>Product details:</strong> Displays details of a selected product.</li>
+<li><strong>Product inquiry:</strong> Enables the user to send an email to pharmacies and inquire about the product.</li>
+<li><strong>Cart integration:</strong> The cart is integrated into the list and details if <code>ia_ordering</code> is registered.</li>
+<li><strong>Product scanner:</strong> Users can simply scan the product instead of searching it.</li>
+</ul>
+<p>The product search screen is part of the <code>ia_over_the_counter</code> package.</p>
+<h2 id="launch">Launch</h2>
+<pre class="language-dart"><code class="language-dart">await IaSdk.instance.overTheCounter.launchProductSearchRoute(focusesOnAppear: true);
+</code></pre>
+<p><strong>Parameters</strong></p>
+<ul>
+<li><strong>focusesOnAppear</strong>: Whether the search field is focused when the screen opens. When not set, the SDK default is
+used.</li>
+</ul>
+<h2 id="platform-view">Platform view</h2>
+<p>The product search screen embedded in a tab bar, <code>viewId</code> is <code>searchScreen</code>.</p>
+<pre class="language-dart"><code class="language-dart">Scaffold(
+  body: IndexedStack(
+    index: _selectedIndex,
+    children: const [
+      IaSdkPlatformView(viewId: 'searchScreen', selfSizing: false),
+      // Your other tabs.
+    ],
+  ),
+  bottomNavigationBar: NavigationBar(
+    selectedIndex: _selectedIndex,
+    onDestinationSelected: (index) =&gt; setState(() =&gt; _selectedIndex = index),
+    destinations: const [
+      NavigationDestination(icon: Icon(Icons.search), label: 'Search'),
+      // Your other tabs.
+    ],
+  ),
+)
+</code></pre>
+<div class="markdown-alert markdown-alert-note">
+<p class="markdown-alert-title">Note</p>
+<p>Read <a href="Presentation-topic.html">Presentation</a> in order to understand how IA SDK screens can be presented in your app.</p>
+</div>
+<h2 id="platform-differences">Platform differences</h2>
+<ul>
+<li><strong>focusesOnAppear:</strong> Only used on iOS.</li>
+</ul>
+</section>
+
+
+
+  <section class="summary offset-anchor" id="classes">
+    <h2>Classes</h2>
+    <dl>
+      <dt id="IaBaseOverTheCounter">
+  <span class="name "><a href="../sdk/IaBaseOverTheCounter-class.html">IaBaseOverTheCounter</a></span> 
+
+</dt>
+<dd>
+  Method and property definitions for the ia.de AppSDK Over-the-Counter service.
+</dd>
+
+    </dl>
+  </section>
+
+
+
+
+
+
+
+
+</div> <!-- /.main-content -->
+<div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+  <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">appsdk_v2_flutter_plugin</a></li>
+    <li class="self-crumb">Product Search Screen topic</li>
+</ol>
+
+  <h5><span class="package-name">appsdk_v2_flutter_plugin</span> <span class="package-kind">package</span></h5>
+  <ol>
+      <li class="section-title">Topics</li>
+        <li><a href="../topics/Overview-topic.html">Public&nbsp;API&nbsp;Overview</a></li>
+        <li><a href="../topics/Initialization-topic.html">Initialization</a></li>
+        <li><a href="../topics/Presentation-topic.html">Presentation</a></li>
+        <li><a href="../topics/Interaction-topic.html">SDK&nbsp;Interaction</a></li>
+        <li><a href="../topics/Appearance-topic.html">Appearance</a></li>
+        <li><a href="../topics/StartScreen-topic.html">Start&nbsp;Screen</a></li>
+        <li><a href="../topics/ApofinderScreen-topic.html">Apofinder&nbsp;Screen</a></li>
+        <li><a href="../topics/ProductSearchScreen-topic.html">Product&nbsp;Search&nbsp;Screen</a></li>
+        <li><a href="../topics/CartScreen-topic.html">Cart&nbsp;Screen</a></li>
+        <li><a href="../topics/PharmacyScreen-topic.html">Pharmacy&nbsp;Screen</a></li>
+        <li><a href="../topics/RedeemPrescriptionScreen-topic.html">Redeem&nbsp;Prescription&nbsp;Screen</a></li>
+        <li><a href="../topics/PrescriptionScannerScreen-topic.html">Prescription&nbsp;Scanner&nbsp;Screen</a></li>
+      <li class="section-title">Libraries</li>
+      <li><a href="../sdk/">sdk</a></li>
+</ol>
+
+</div>
+<div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  <h5>Product Search Screen topic</h5>
+  <ol>
+
+    <li class="section-title"><a href="../topics/ProductSearchScreen-topic.html#classes">Classes</a></li>
+      <li><a href="../sdk/IaBaseOverTheCounter-class.html">IaBaseOverTheCounter</a></li>
+
+
+
+
+
+
+
+
+
+</ol>
+
+</div>
+<!--/sidebar-offcanvas-right-->
+</main>
+<footer>
+  <span class="no-break">
+    appsdk_v2_flutter_plugin
+      0.0.1
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

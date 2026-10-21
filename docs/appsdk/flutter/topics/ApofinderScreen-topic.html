@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="Apofinder Screen topic docs, for the Dart programming language.">
+  <title>Apofinder Screen topic - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">appsdk_v2_flutter_plugin</a></li>
+    <li class="self-crumb">Apofinder Screen topic</li>
+  </ol>
+  <div class="self-name">Apofinder Screen</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div id="dartdoc-main-content" class="main-content">
+  <h1><span class="kind-category">Apofinder Screen</span> topic</h1>
+  
+<section class="desc markdown">
+  <p>A screen that allows users to select a pharmacy by searching and filtering pharmacies, in a list or on a map.</p>
+<p>Apofinder is part of the core package, <code>appsdk_v2_flutter_plugin</code>.</p>
+<h2 id="launch">Launch</h2>
+<pre class="language-dart"><code class="language-dart">await IaSdk.instance.launchApofinder(isCancellable: true);
+</code></pre>
+<p><strong>Parameters</strong></p>
+<ul>
+<li><strong>isCancellable</strong>: When <code>false</code>, users cannot dismiss or go back, they must select a pharmacy. When <code>true</code>, a
+dismiss button is shown. Defaults to <code>true</code>.</li>
+</ul>
+<p>The selected pharmacy is reported through <code>IaSdk.instance.onApofinderDidChangePharmacy</code>, see
+<a href="Interaction-topic.html">SDK Interaction</a>.</p>
+<h2 id="platform-view">Platform view</h2>
+<p>Apofinder presented over your app, <code>viewId</code> is <code>apofinderScreen</code>.</p>
+<pre class="language-dart"><code class="language-dart">Navigator.of(context).push(
+  MaterialPageRoute&lt;void&gt;(
+    fullscreenDialog: true,
+    builder: (context) =&gt; Scaffold(
+      body: IaSdkPlatformView(
+        viewId: 'apofinderScreen',
+        selfSizing: false,
+        embedStyle: IaSdkScreenEmbedStyle.presentation,
+        // Called when the user selects a pharmacy or closes Apofinder.
+        onDismiss: () =&gt; Navigator.of(context).pop(),
+      ),
+    ),
+  ),
+);
+</code></pre>
+<div class="markdown-alert markdown-alert-note">
+<p class="markdown-alert-title">Note</p>
+<p>Read <a href="Presentation-topic.html">Presentation</a> in order to understand how IA SDK screens can be presented in your app.</p>
+</div>
+<h2 id="platform-differences">Platform differences</h2>
+<ul>
+<li><strong>isCancellable:</strong> Only used on iOS.</li>
+<li><strong>onDismiss:</strong> Only used on iOS, where it's also called when the user selects a pharmacy.</li>
+<li><strong>onApofinderDidChangePharmacy:</strong> Not called for Apofinder shown as a platform view.</li>
+</ul>
+</section>
+
+
+
+  <section class="summary offset-anchor" id="classes">
+    <h2>Classes</h2>
+    <dl>
+      <dt id="IaSdk">
+  <span class="name "><a href="../sdk/IaSdk-class.html">IaSdk</a></span> 
+    <span class="category initialization cp-0 linked" title="This is part of the Initialization topic."><a href="../topics/Initialization-topic.html">Initialization</a></span>
+    <span class="category apofinder-screen cp-3 linked" title="This is part of the Apofinder Screen topic."><a href="../topics/ApofinderScreen-topic.html">Apofinder&nbsp;Screen</a></span>
+    <span class="category sdk-interaction cp-5 linked" title="This is part of the SDK Interaction topic."><a href="../topics/Interaction-topic.html">SDK&nbsp;Interaction</a></span>
+    <span class="category public-api-overview cp-6 linked" title="This is part of the Public API Overview topic."><a href="../topics/Overview-topic.html">Public&nbsp;API&nbsp;Overview</a></span>
+    <span class="category start-screen cp-11 linked" title="This is part of the Start Screen topic."><a href="../topics/StartScreen-topic.html">Start&nbsp;Screen</a></span>
+
+</dt>
+<dd>
+  Main entrypoint for the ia.de AppSDK services and features.
+</dd>
+
+    </dl>
+  </section>
+
+
+
+
+
+
+
+
+</div> <!-- /.main-content -->
+<div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+  <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">appsdk_v2_flutter_plugin</a></li>
+    <li class="self-crumb">Apofinder Screen topic</li>
+</ol>
+
+  <h5><span class="package-name">appsdk_v2_flutter_plugin</span> <span class="package-kind">package</span></h5>
+  <ol>
+      <li class="section-title">Topics</li>
+        <li><a href="../topics/Overview-topic.html">Public&nbsp;API&nbsp;Overview</a></li>
+        <li><a href="../topics/Initialization-topic.html">Initialization</a></li>
+        <li><a href="../topics/Presentation-topic.html">Presentation</a></li>
+        <li><a href="../topics/Interaction-topic.html">SDK&nbsp;Interaction</a></li>
+        <li><a href="../topics/Appearance-topic.html">Appearance</a></li>
+        <li><a href="../topics/StartScreen-topic.html">Start&nbsp;Screen</a></li>
+        <li><a href="../topics/ApofinderScreen-topic.html">Apofinder&nbsp;Screen</a></li>
+        <li><a href="../topics/ProductSearchScreen-topic.html">Product&nbsp;Search&nbsp;Screen</a></li>
+        <li><a href="../topics/CartScreen-topic.html">Cart&nbsp;Screen</a></li>
+        <li><a href="../topics/PharmacyScreen-topic.html">Pharmacy&nbsp;Screen</a></li>
+        <li><a href="../topics/RedeemPrescriptionScreen-topic.html">Redeem&nbsp;Prescription&nbsp;Screen</a></li>
+        <li><a href="../topics/PrescriptionScannerScreen-topic.html">Prescription&nbsp;Scanner&nbsp;Screen</a></li>
+      <li class="section-title">Libraries</li>
+      <li><a href="../sdk/">sdk</a></li>
+</ol>
+
+</div>
+<div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  <h5>Apofinder Screen topic</h5>
+  <ol>
+
+    <li class="section-title"><a href="../topics/ApofinderScreen-topic.html#classes">Classes</a></li>
+      <li><a href="../sdk/IaSdk-class.html">IaSdk</a></li>
+
+
+
+
+
+
+
+
+
+</ol>
+
+</div>
+<!--/sidebar-offcanvas-right-->
+</main>
+<footer>
+  <span class="no-break">
+    appsdk_v2_flutter_plugin
+      0.0.1
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+

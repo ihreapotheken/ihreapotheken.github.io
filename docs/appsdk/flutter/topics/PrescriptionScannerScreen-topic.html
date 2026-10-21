@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="Prescription Scanner Screen topic docs, for the Dart programming language.">
+  <title>Prescription Scanner Screen topic - Dart API</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../static-assets/github.css?v1">
+  <link rel="stylesheet" href="../static-assets/styles.css?v1">
+  <link rel="icon" href="../static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="../" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li><a href="../index.html">appsdk_v2_flutter_plugin</a></li>
+    <li class="self-crumb">Prescription Scanner Screen topic</li>
+  </ol>
+  <div class="self-name">Prescription Scanner Screen</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+<div id="dartdoc-main-content" class="main-content">
+  <h1><span class="kind-category">Prescription Scanner Screen</span> topic</h1>
+  
+<section class="desc markdown">
+  <p>A camera screen for adding a prescription. Depending on the <code>type</code>, it lets the user:</p>
+<ul>
+<li>Take a photo of a paper prescription (or select one from the gallery)</li>
+<li>Scan the QR code of an electronic prescription (E-Prescription)</li>
+</ul>
+<p>Use it when you already know how the user wants to add the prescription. To let the user choose the method, use the
+<a href="RedeemPrescriptionScreen-topic.html">Redeem Prescription Screen</a> instead.</p>
+<p>The prescription is automatically added to the cart, which can be overridden with <code>onPrescriptionPhotoScanned</code> and
+<code>onEPrescriptionScanned</code>, see <a href="Interaction-topic.html">SDK Interaction</a>.</p>
+<p>The prescription scanner is part of the <code>ia_prescription</code> package.</p>
+<h2 id="launch">Launch</h2>
+<pre class="language-dart"><code class="language-dart">await IaSdk.instance.prescription.launchPrescriptionScanner(IaPrescriptionScannerType.prescription);
+</code></pre>
+<p><strong>Parameters</strong></p>
+<ul>
+<li><strong>type</strong>: <code>IaPrescriptionScannerType.prescription</code> (capture photo) or <code>IaPrescriptionScannerType.ePrescription</code>
+(scan electronic prescription).</li>
+</ul>
+<p>While the scanner is shown, you can control its camera with <code>setScannerCameraState</code>, and listen to camera errors with
+<code>scannerCameraErrorListener</code>:</p>
+<pre class="language-dart"><code class="language-dart">await IaSdk.instance.prescription.setScannerCameraState(isFlashlightOn: true);
+</code></pre>
+<p>The scanner can't be shown as a platform view.</p>
+<div class="markdown-alert markdown-alert-note">
+<p class="markdown-alert-title">Note</p>
+<p>Read <a href="Presentation-topic.html">Presentation</a> in order to understand how IA SDK screens can be presented in your app.</p>
+</div>
+<h2 id="platform-differences">Platform differences</h2>
+<ul>
+<li><strong>Availability:</strong> Only on iOS. On Android, open the scanners from the
+<a href="RedeemPrescriptionScreen-topic.html">Redeem Prescription Screen</a>.</li>
+</ul>
+</section>
+
+
+
+  <section class="summary offset-anchor" id="classes">
+    <h2>Classes</h2>
+    <dl>
+      <dt id="IaBasePrescription">
+  <span class="name "><a href="../sdk/IaBasePrescription-class.html">IaBasePrescription</a></span> 
+
+</dt>
+<dd>
+  Method and property definitions for the ia.de AppSDK Prescription service.
+</dd>
+
+    </dl>
+  </section>
+
+
+
+
+
+
+  <section class="summary offset-anchor" id="enums">
+    <h2>Enums</h2>
+    <dl>
+      <dt id="IaPrescriptionScannerType">
+  <span class="name "><a href="../sdk/IaPrescriptionScannerType.html">IaPrescriptionScannerType</a></span> 
+
+</dt>
+<dd>
+  Kind of prescription the SDK scanner captures.
+</dd>
+
+    </dl>
+  </section>
+
+
+</div> <!-- /.main-content -->
+<div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+  <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li><a href="../index.html">appsdk_v2_flutter_plugin</a></li>
+    <li class="self-crumb">Prescription Scanner Screen topic</li>
+</ol>
+
+  <h5><span class="package-name">appsdk_v2_flutter_plugin</span> <span class="package-kind">package</span></h5>
+  <ol>
+      <li class="section-title">Topics</li>
+        <li><a href="../topics/Overview-topic.html">Public&nbsp;API&nbsp;Overview</a></li>
+        <li><a href="../topics/Initialization-topic.html">Initialization</a></li>
+        <li><a href="../topics/Presentation-topic.html">Presentation</a></li>
+        <li><a href="../topics/Interaction-topic.html">SDK&nbsp;Interaction</a></li>
+        <li><a href="../topics/Appearance-topic.html">Appearance</a></li>
+        <li><a href="../topics/StartScreen-topic.html">Start&nbsp;Screen</a></li>
+        <li><a href="../topics/ApofinderScreen-topic.html">Apofinder&nbsp;Screen</a></li>
+        <li><a href="../topics/ProductSearchScreen-topic.html">Product&nbsp;Search&nbsp;Screen</a></li>
+        <li><a href="../topics/CartScreen-topic.html">Cart&nbsp;Screen</a></li>
+        <li><a href="../topics/PharmacyScreen-topic.html">Pharmacy&nbsp;Screen</a></li>
+        <li><a href="../topics/RedeemPrescriptionScreen-topic.html">Redeem&nbsp;Prescription&nbsp;Screen</a></li>
+        <li><a href="../topics/PrescriptionScannerScreen-topic.html">Prescription&nbsp;Scanner&nbsp;Screen</a></li>
+      <li class="section-title">Libraries</li>
+      <li><a href="../sdk/">sdk</a></li>
+</ol>
+
+</div>
+<div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  <h5>Prescription Scanner Screen topic</h5>
+  <ol>
+
+    <li class="section-title"><a href="../topics/PrescriptionScannerScreen-topic.html#classes">Classes</a></li>
+      <li><a href="../sdk/IaBasePrescription-class.html">IaBasePrescription</a></li>
+
+    <li class="section-title"><a href="../topics/PrescriptionScannerScreen-topic.html#enums">Enums</a></li>
+      <li><a href="../sdk/IaPrescriptionScannerType.html">IaPrescriptionScannerType</a></li>
+
+
+
+
+
+
+
+
+</ol>
+
+</div>
+<!--/sidebar-offcanvas-right-->
+</main>
+<footer>
+  <span class="no-break">
+    appsdk_v2_flutter_plugin
+      0.0.1
+  </span>
+  
+</footer>
+
+
+<script src="../static-assets/highlight.pack.js?v1"></script>
+<script src="../static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+
