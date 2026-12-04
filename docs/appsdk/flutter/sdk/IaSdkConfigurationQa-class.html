@@ -66,7 +66,7 @@ iOS in Debug and TestFlight builds. Elsewhere they have no effect.</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="IaSdkConfigurationQa.new" class="callable">
-          <span class="name"><a href="../sdk/IaSdkConfigurationQa/IaSdkConfigurationQa.html">IaSdkConfigurationQa</a></span><span class="signature">({<span class="parameter" id="param-showTestPharmaciesInApofinder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">showTestPharmaciesInApofinder</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-features"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../sdk/IaSdkQaFeature.html">IaSdkQaFeature</a></span>&gt;</span></span> <span class="parameter-name">features</span> = <span class="default-value">const {}</span>, </span><span class="parameter" id="param-apofinderCustomPharmacyId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">apofinderCustomPharmacyId</span>, </span><span class="parameter" id="param-maxScrollSpeed"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">maxScrollSpeed</span>, </span><span class="parameter" id="param-mockSdkFeatures"><span class="type-annotation"><a href="../sdk/IaSdkQaMockSdkFeatures-class.html">IaSdkQaMockSdkFeatures</a>?</span> <span class="parameter-name">mockSdkFeatures</span>, </span><span class="parameter" id="param-mockBundlePermissions"><span class="type-annotation"><a href="../sdk/IaSdkQaMockBundlePermissions-class.html">IaSdkQaMockBundlePermissions</a>?</span> <span class="parameter-name">mockBundlePermissions</span>, </span><span class="parameter" id="param-mockForceUpdate"><span class="type-annotation"><a href="../sdk/IaSdkQaMockForceUpdate-class.html">IaSdkQaMockForceUpdate</a>?</span> <span class="parameter-name">mockForceUpdate</span></span>})</span>
+          <span class="name"><a href="../sdk/IaSdkConfigurationQa/IaSdkConfigurationQa.html">IaSdkConfigurationQa</a></span><span class="signature">({<span class="parameter" id="param-showTestPharmaciesInApofinder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">showTestPharmaciesInApofinder</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-alwaysRecheckLabTestStatus"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">alwaysRecheckLabTestStatus</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-features"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/Set-class.html">Set</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../sdk/IaSdkQaFeature.html">IaSdkQaFeature</a></span>&gt;</span></span> <span class="parameter-name">features</span> = <span class="default-value">const {}</span>, </span><span class="parameter" id="param-apofinderCustomPharmacyId"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">apofinderCustomPharmacyId</span>, </span><span class="parameter" id="param-maxScrollSpeed"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">maxScrollSpeed</span>, </span><span class="parameter" id="param-mockSdkFeatures"><span class="type-annotation"><a href="../sdk/IaSdkQaMockSdkFeatures-class.html">IaSdkQaMockSdkFeatures</a>?</span> <span class="parameter-name">mockSdkFeatures</span>, </span><span class="parameter" id="param-mockBundlePermissions"><span class="type-annotation"><a href="../sdk/IaSdkQaMockBundlePermissions-class.html">IaSdkQaMockBundlePermissions</a>?</span> <span class="parameter-name">mockBundlePermissions</span>, </span><span class="parameter" id="param-mockForceUpdate"><span class="type-annotation"><a href="../sdk/IaSdkQaMockForceUpdate-class.html">IaSdkQaMockForceUpdate</a>?</span> <span class="parameter-name">mockForceUpdate</span></span>})</span>
         </dt>
         <dd>
           Generates an instance of QA configuration.
@@ -80,6 +80,19 @@ iOS in Debug and TestFlight builds. Elsewhere they have no effect.</p>
       id="instance-properties">
     <h2>Properties</h2>
     <dl class="properties">
+        <dt id="alwaysRecheckLabTestStatus" class="property">
+  <span class="name"><a href="../sdk/IaSdkConfigurationQa/alwaysRecheckLabTestStatus.html">alwaysRecheckLabTestStatus</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  Whether every undecided lab test status is re-checked whenever a lab test list opens, ignoring the re-check
+interval. Final statuses are never re-checked.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="apofinderCustomPharmacyId" class="property">
   <span class="name"><a href="../sdk/IaSdkConfigurationQa/apofinderCustomPharmacyId.html">apofinderCustomPharmacyId</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>

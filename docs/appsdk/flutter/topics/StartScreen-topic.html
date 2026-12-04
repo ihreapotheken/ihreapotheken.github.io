@@ -60,12 +60,12 @@ module they need is registered, e.g. the cart button with <code>ia_ordering</cod
 <pre class="language-dart"><code class="language-dart">await IaSdk.instance.launchStartRoute();
 </code></pre>
 <h2 id="platform-view">Platform view</h2>
-<p>The start screen embedded in a tab bar, <code>viewId</code> is <code>startScreen</code>.</p>
+<p>The start screen embedded in a tab bar with <code>IaStartScreen</code>.</p>
 <pre class="language-dart"><code class="language-dart">Scaffold(
   body: IndexedStack(
     index: _selectedIndex,
     children: const [
-      IaSdkPlatformView(viewId: 'startScreen', selfSizing: false),
+      IaStartScreen(),
       // Your other tabs.
     ],
   ),
@@ -94,13 +94,24 @@ module they need is registered, e.g. the cart button with <code>ia_ordering</cod
   <span class="name "><a href="../sdk/IaSdk-class.html">IaSdk</a></span> 
     <span class="category initialization cp-0 linked" title="This is part of the Initialization topic."><a href="../topics/Initialization-topic.html">Initialization</a></span>
     <span class="category apofinder-screen cp-3 linked" title="This is part of the Apofinder Screen topic."><a href="../topics/ApofinderScreen-topic.html">Apofinder&nbsp;Screen</a></span>
-    <span class="category sdk-interaction cp-5 linked" title="This is part of the SDK Interaction topic."><a href="../topics/Interaction-topic.html">SDK&nbsp;Interaction</a></span>
-    <span class="category public-api-overview cp-6 linked" title="This is part of the Public API Overview topic."><a href="../topics/Overview-topic.html">Public&nbsp;API&nbsp;Overview</a></span>
-    <span class="category start-screen cp-11 linked" title="This is part of the Start Screen topic."><a href="../topics/StartScreen-topic.html">Start&nbsp;Screen</a></span>
+    <span class="category how-to-use-components cp-6 linked" title="This is part of the How to use components topic."><a href="../topics/HowToUseComponents-topic.html">How&nbsp;to&nbsp;use&nbsp;components</a></span>
+    <span class="category sdk-interaction cp-7 linked" title="This is part of the SDK Interaction topic."><a href="../topics/Interaction-topic.html">SDK&nbsp;Interaction</a></span>
+    <span class="category public-api-overview cp-8 linked" title="This is part of the Public API Overview topic."><a href="../topics/Overview-topic.html">Public&nbsp;API&nbsp;Overview</a></span>
+    <span class="category start-screen cp-14 linked" title="This is part of the Start Screen topic."><a href="../topics/StartScreen-topic.html">Start&nbsp;Screen</a></span>
 
 </dt>
 <dd>
   Main entrypoint for the ia.de AppSDK services and features.
+</dd>
+
+      <dt id="IaStartScreen">
+  <span class="name "><a href="../sdk/IaStartScreen-class.html">IaStartScreen</a></span> 
+    <span class="category presentation cp-1 linked" title="This is part of the Presentation topic."><a href="../topics/Presentation-topic.html">Presentation</a></span>
+    <span class="category start-screen cp-14 linked" title="This is part of the Start Screen topic."><a href="../topics/StartScreen-topic.html">Start&nbsp;Screen</a></span>
+
+</dt>
+<dd>
+  The start screen, embedded in the host's UI. See <a href="../sdk/IaSdkScreenView-class.html">IaSdkScreenView</a>.
 </dd>
 
     </dl>
@@ -141,6 +152,9 @@ module they need is registered, e.g. the cart button with <code>ia_ordering</cod
         <li><a href="../topics/PharmacyScreen-topic.html">Pharmacy&nbsp;Screen</a></li>
         <li><a href="../topics/RedeemPrescriptionScreen-topic.html">Redeem&nbsp;Prescription&nbsp;Screen</a></li>
         <li><a href="../topics/PrescriptionScannerScreen-topic.html">Prescription&nbsp;Scanner&nbsp;Screen</a></li>
+        <li><a href="../topics/HowToUseComponents-topic.html">How&nbsp;to&nbsp;use&nbsp;components</a></li>
+        <li><a href="../topics/ProductGrid-topic.html">IaProductGrid</a></li>
+        <li><a href="../topics/CartButton-topic.html">IaCartButton</a></li>
       <li class="section-title">Libraries</li>
       <li><a href="../sdk/">sdk</a></li>
 </ol>
@@ -152,6 +166,7 @@ module they need is registered, e.g. the cart button with <code>ia_ordering</cod
 
     <li class="section-title"><a href="../topics/StartScreen-topic.html#classes">Classes</a></li>
       <li><a href="../sdk/IaSdk-class.html">IaSdk</a></li>
+      <li><a href="../sdk/IaStartScreen-class.html">IaStartScreen</a></li>
 
 
 

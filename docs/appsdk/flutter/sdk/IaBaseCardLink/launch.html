@@ -74,6 +74,7 @@
 <li><span class="parameter" id="launch-param-coreAppLogFileURL"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">coreAppLogFileURL</span>, </span></li>
 <li><span class="parameter" id="launch-param-supportsLiquidGlass"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">supportsLiquidGlass</span>, </span></li>
 <li><span class="parameter" id="launch-param-illustrationColor"><span class="type-annotation"><a href="../../sdk/IaCardLinkIllustrationColor.html">IaCardLinkIllustrationColor</a>?</span> <span class="parameter-name">illustrationColor</span>, </span></li>
+<li><span class="parameter" id="launch-param-isInvalidXmlDataMocked"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">isInvalidXmlDataMocked</span>, </span></li>
 </ol>})
 
       
@@ -102,8 +103,9 @@ On iOS CardLink uses the SDK-wide color palette. Passing any of these colors rep
 closes, with SDK defaults for the palette colors not passed. Without colors the palette stays unchanged.</li>
 <li><code>environment</code>: Optional CardLink environment. When <code>null</code>, the environment <code>IaSdk</code> was initialized with
 is used. On iOS, passing it also switches the environment of the whole SDK.</li>
-<li><code>saveCardEnabled</code>: Optional flag to enable card saving (defaults to true). CardLink only offers to save the
-scanned card when saving cards is also enabled in the CMS, and on Android only when no <code>cardName</code> is passed.</li>
+<li><code>saveCardEnabled</code>: Optional flag to enable card saving. When <code>null</code>, card saving is off on Android and on on
+iOS. CardLink only offers to save the scanned card when saving cards is also enabled in the CMS, and on
+Android only when no <code>cardName</code> is passed.</li>
 <li><code>finishAction</code>: Determines what happens with prescriptions after NFC scanning. Only used on iOS, where
 <a href="../../sdk/IaCardLinkFinishAction.html">IaCardLinkFinishAction.uploadPrescriptions</a> needs the Ordering module, an API key entitled to ordering, and
 the SDK's prerequisites to have run in the current app session. On Android
@@ -118,6 +120,10 @@ closes.</li>
 <li><code>supportsLiquidGlass</code>: Optional flag to enable Liquid Glass UI style. Only used on iOS, where it also changes
 the setting for all SDK screens. When <code>null</code>, the setting from <code>IaSdk.initialize</code> is kept.</li>
 <li><code>illustrationColor</code>: Optional color of the CardLink illustrations (defaults to red). Only used on Android.</li>
+<li><code>isInvalidXmlDataMocked</code>: Optional QA flag that makes CardLink receive invalid prescription data, to test the
+error handling. Not meant for production builds. Only used on Android, and only by a debug build of the
+Android CardLink module with a non-production <code>environment</code>; released SDK builds ignore it. On iOS use
+<a href="../../sdk/IaBaseCardLink/setMocks.html">setMocks</a>.</li>
 </ul>
 </section>
 
@@ -145,6 +151,7 @@ the setting for all SDK screens. When <code>null</code>, the setting from <code>
   String? coreAppLogFileURL,
   bool? supportsLiquidGlass,
   IaCardLinkIllustrationColor? illustrationColor,
+  bool? isInvalidXmlDataMocked,
 });</code></pre>
 </section>
 

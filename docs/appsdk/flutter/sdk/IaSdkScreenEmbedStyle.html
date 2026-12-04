@@ -59,10 +59,9 @@
 
     
 <section class="desc markdown">
-  <p>How an SDK screen embedded with <a href="../sdk/IaSdkPlatformView-class.html">IaSdkPlatformView</a> is shown by the host, which decides the button the SDK puts in
+  <p>How an SDK screen embedded with <a href="../sdk/IaSdkScreenView-class.html">IaSdkScreenView</a> is shown by the host, which decides the button the SDK puts in
 its navigation bar.</p>
-<p>Note: Only supported on iOS. The Android SDK has no embed options, so there the screen shows no back or close
-button and the system back action closes it.</p>
+<p>The Android SDK has no close button, so on Android both styles show a back button.</p>
 </section>
 
 
@@ -113,7 +112,7 @@ button and the system back action closes it.</p>
 
 </dt>
 <dd>
-  <p>The host presented the screen; the SDK shows a close button.</p>
+  <p>The host presented the screen; the SDK shows a close button on iOS and a back button on Android.</p>
   
 
 </dd>

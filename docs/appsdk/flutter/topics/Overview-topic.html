@@ -72,9 +72,10 @@ streams marked this way are never called on the other platform.</p>
 <h3 id="prerequisites">Prerequisites</h3>
 <ul>
 <li><code>IaSdk.instance.launchPrerequisiteFlow()</code> - Runs the prerequisites explicitly (optional)</li>
-<li><code>IaSdk.instance.isPrerequisiteFlowCompleted()</code> - Returns whether the prerequisites are completed (Android only)</li>
+<li><code>IaSdk.instance.isPrerequisiteFlowCompleted()</code> - Returns whether the prerequisites are completed</li>
 <li><code>IaSdk.instance.resetPrerequisites()</code> - Resets the prerequisites, including the selected pharmacy</li>
 <li><code>IaSdk.instance.resetLegalDisclaimer()</code> - Resets the accepted legal documents (iOS only)</li>
+<li><code>IaSdk.instance.resetAnalyticsConsent()</code> - Resets the user's analytics consent answer</li>
 <li><code>IaSdk.instance.setIsOnboardingShown(isOnboardingShown:)</code> - Sets whether onboarding was shown (iOS only)</li>
 </ul>
 <h3 id="screens">Screens</h3>
@@ -82,7 +83,9 @@ streams marked this way are never called on the other platform.</p>
 <li><code>IaSdk.instance.launchStartRoute()</code> - Shows the <a href="StartScreen-topic.html">Start Screen</a></li>
 <li><code>IaSdk.instance.launchApofinder(isCancellable:)</code> - Shows the <a href="ApofinderScreen-topic.html">Apofinder Screen</a></li>
 <li><code>IaSdk.instance.finishAllActivities()</code> - Closes all SDK screens</li>
-<li><code>IaSdkPlatformView(viewId:)</code> - Shows an SDK screen inside your own UI, see <a href="Presentation-topic.html">Presentation</a></li>
+<li><code>IaStartScreen()</code> - The <a href="StartScreen-topic.html">Start Screen</a> as a widget for your own UI, see <a href="Presentation-topic.html">Presentation</a></li>
+<li><code>IaApofinderScreen(isCancellable:)</code> - The <a href="ApofinderScreen-topic.html">Apofinder Screen</a> as a widget for your own UI</li>
+<li><code>IaSdkPlatformView(viewId:)</code> - Shows an SDK screen or component by its <code>viewId</code>; the screen and component widgets build on it</li>
 </ul>
 <h3 id="user-data">User data</h3>
 <ul>
@@ -98,7 +101,6 @@ streams marked this way are never called on the other platform.</p>
 <h3 id="settings">Settings</h3>
 <ul>
 <li><code>IaSdk.instance.setShouldShowMascotIllustrations(shouldShowMascotIllustrations:)</code> - Shows or hides the mascot illustrations (iOS only)</li>
-<li><code>IaSdk.instance.setAnalyticsConsent(consent:)</code> - Sets the user's analytics consent (Android only)</li>
 <li><code>IaSdk.instance.setHapticFeedbackEnabled(isEnabled:)</code> - Turns haptic feedback on or off (Android only)</li>
 </ul>
 <h3 id="callbacks-and-streams">Callbacks and streams</h3>
@@ -107,7 +109,8 @@ streams marked this way are never called on the other platform.</p>
 <li><code>IaSdk.instance.onSdkWillNavigateToTarget</code> - Lets your app handle SDK navigation, e.g. to the cart</li>
 <li><code>IaSdk.instance.onApofinderDidChangePharmacy</code> - Called when the user selects a pharmacy in Apofinder</li>
 <li><code>IaSdk.instance.onSdkBackAction</code> - Decides whether an SDK screen may close on back (Android only)</li>
-<li><code>IaSdk.instance.analyticsEventListener</code> - Stream of analytics events (Android only)</li>
+<li><code>IaSdk.instance.loggedAnalyticsEventListener</code> - Stream of analytics events logged for the host app, named in
+<code>IaSdkAnalyticsEventNames</code></li>
 </ul>
 <h3 id="debugging">Debugging</h3>
 <ul>
@@ -121,7 +124,8 @@ streams marked this way are never called on the other platform.</p>
 <li><code>IaModuleOverTheCounter()</code> - The module, pass it to <code>register</code></li>
 <li><code>launchProductSearchRoute(focusesOnAppear:)</code> - Shows the <a href="ProductSearchScreen-topic.html">Product Search Screen</a></li>
 <li><code>clearProductGridCache()</code> - Clears the cached products of product grids (iOS only)</li>
-<li><code>IaProductGrid(type:)</code> - Inline component that shows a grid of products</li>
+<li><code>IaProductGrid(type:)</code> - Inline component that shows a grid of products, see <a href="ProductGrid-topic.html">IaProductGrid</a></li>
+<li><code>IaProductSearchScreen(focusesOnAppear:)</code> - The <a href="ProductSearchScreen-topic.html">Product Search Screen</a> as a widget for your own UI</li>
 </ul>
 <h2 id="ia_ordering">ia_ordering</h2>
 <ul>
@@ -134,7 +138,8 @@ streams marked this way are never called on the other platform.</p>
 <li><code>deleteOrderHistory()</code> - Deletes the order history (iOS only)</li>
 <li><code>orderingDidUpdateCartListener</code> - Stream of cart updates</li>
 <li><code>orderingDidFinishOrderListener</code> - Stream of finished orders</li>
-<li><code>IaCartButton()</code> - Inline component, a button with the number of items in the cart that opens the cart</li>
+<li><code>IaCartButton()</code> - Inline component, a button with the number of items in the cart that opens the cart, see <a href="CartButton-topic.html">IaCartButton</a></li>
+<li><code>IaCartScreen()</code> - The <a href="CartScreen-topic.html">Cart Screen</a> as a widget for your own UI</li>
 </ul>
 <h2 id="ia_pharmacy">ia_pharmacy</h2>
 <ul>
@@ -145,6 +150,7 @@ streams marked this way are never called on the other platform.</p>
 <li><code>getPharmacyId()</code> - Returns the selected pharmacy ID</li>
 <li><code>clearPharmacyId()</code> - Clears the selected pharmacy and empties the cart</li>
 <li><code>getPharmacy(...)</code> - Returns the details of the selected pharmacy (iOS only)</li>
+<li><code>IaPharmacyScreen()</code> - The <a href="PharmacyScreen-topic.html">Pharmacy Screen</a> as a widget for your own UI</li>
 </ul>
 <h2 id="ia_prescription">ia_prescription</h2>
 <ul>
@@ -155,6 +161,7 @@ streams marked this way are never called on the other platform.</p>
 <li><code>scannerCameraErrorListener</code> - Stream of scanner camera errors (iOS only)</li>
 <li><code>onPrescriptionPhotoScanned</code> - Lets your app take over a photographed prescription</li>
 <li><code>onEPrescriptionScanned</code> - Lets your app take over a scanned e-prescription</li>
+<li><code>IaRedeemPrescriptionScreen()</code> - The <a href="RedeemPrescriptionScreen-topic.html">Redeem Prescription Screen</a> as a widget for your own UI</li>
 </ul>
 <h2 id="ia_cardlink">ia_cardlink</h2>
 <ul>
@@ -194,9 +201,10 @@ streams marked this way are never called on the other platform.</p>
   <span class="name "><a href="../sdk/IaSdk-class.html">IaSdk</a></span> 
     <span class="category initialization cp-0 linked" title="This is part of the Initialization topic."><a href="../topics/Initialization-topic.html">Initialization</a></span>
     <span class="category apofinder-screen cp-3 linked" title="This is part of the Apofinder Screen topic."><a href="../topics/ApofinderScreen-topic.html">Apofinder&nbsp;Screen</a></span>
-    <span class="category sdk-interaction cp-5 linked" title="This is part of the SDK Interaction topic."><a href="../topics/Interaction-topic.html">SDK&nbsp;Interaction</a></span>
-    <span class="category public-api-overview cp-6 linked" title="This is part of the Public API Overview topic."><a href="../topics/Overview-topic.html">Public&nbsp;API&nbsp;Overview</a></span>
-    <span class="category start-screen cp-11 linked" title="This is part of the Start Screen topic."><a href="../topics/StartScreen-topic.html">Start&nbsp;Screen</a></span>
+    <span class="category how-to-use-components cp-6 linked" title="This is part of the How to use components topic."><a href="../topics/HowToUseComponents-topic.html">How&nbsp;to&nbsp;use&nbsp;components</a></span>
+    <span class="category sdk-interaction cp-7 linked" title="This is part of the SDK Interaction topic."><a href="../topics/Interaction-topic.html">SDK&nbsp;Interaction</a></span>
+    <span class="category public-api-overview cp-8 linked" title="This is part of the Public API Overview topic."><a href="../topics/Overview-topic.html">Public&nbsp;API&nbsp;Overview</a></span>
+    <span class="category start-screen cp-14 linked" title="This is part of the Start Screen topic."><a href="../topics/StartScreen-topic.html">Start&nbsp;Screen</a></span>
 
 </dt>
 <dd>
@@ -241,6 +249,9 @@ streams marked this way are never called on the other platform.</p>
         <li><a href="../topics/PharmacyScreen-topic.html">Pharmacy&nbsp;Screen</a></li>
         <li><a href="../topics/RedeemPrescriptionScreen-topic.html">Redeem&nbsp;Prescription&nbsp;Screen</a></li>
         <li><a href="../topics/PrescriptionScannerScreen-topic.html">Prescription&nbsp;Scanner&nbsp;Screen</a></li>
+        <li><a href="../topics/HowToUseComponents-topic.html">How&nbsp;to&nbsp;use&nbsp;components</a></li>
+        <li><a href="../topics/ProductGrid-topic.html">IaProductGrid</a></li>
+        <li><a href="../topics/CartButton-topic.html">IaCartButton</a></li>
       <li class="section-title">Libraries</li>
       <li><a href="../sdk/">sdk</a></li>
 </ol>

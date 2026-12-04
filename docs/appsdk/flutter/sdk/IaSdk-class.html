@@ -52,9 +52,10 @@
  
     <span class="category initialization cp-0 linked" title="This is part of the Initialization topic."><a href="../topics/Initialization-topic.html">Initialization</a></span>
     <span class="category apofinder-screen cp-3 linked" title="This is part of the Apofinder Screen topic."><a href="../topics/ApofinderScreen-topic.html">Apofinder&nbsp;Screen</a></span>
-    <span class="category sdk-interaction cp-5 linked" title="This is part of the SDK Interaction topic."><a href="../topics/Interaction-topic.html">SDK&nbsp;Interaction</a></span>
-    <span class="category public-api-overview cp-6 linked" title="This is part of the Public API Overview topic."><a href="../topics/Overview-topic.html">Public&nbsp;API&nbsp;Overview</a></span>
-    <span class="category start-screen cp-11 linked" title="This is part of the Start Screen topic."><a href="../topics/StartScreen-topic.html">Start&nbsp;Screen</a></span>
+    <span class="category how-to-use-components cp-6 linked" title="This is part of the How to use components topic."><a href="../topics/HowToUseComponents-topic.html">How&nbsp;to&nbsp;use&nbsp;components</a></span>
+    <span class="category sdk-interaction cp-7 linked" title="This is part of the SDK Interaction topic."><a href="../topics/Interaction-topic.html">SDK&nbsp;Interaction</a></span>
+    <span class="category public-api-overview cp-8 linked" title="This is part of the Public API Overview topic."><a href="../topics/Overview-topic.html">Public&nbsp;API&nbsp;Overview</a></span>
+    <span class="category start-screen cp-14 linked" title="This is part of the Start Screen topic."><a href="../topics/StartScreen-topic.html">Start&nbsp;Screen</a></span>
 </h1></div>
 
     
@@ -78,18 +79,6 @@ method, for example <code>CLEAR_CART_ERROR</code> for <code>clearCart</code>. On
       id="instance-properties">
     <h2>Properties</h2>
     <dl class="properties">
-        <dt id="analyticsEventListener" class="property">
-  <span class="name"><a href="../sdk/IaSdk/analyticsEventListener.html">analyticsEventListener</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/StreamController-class.html">StreamController</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../sdk/IaSdkAnalyticsEvent-class.html">IaSdkAnalyticsEvent</a></span>&gt;</span></span>
-  
-
-</dt>
-<dd>
-  Notifier object informing the client integration of analytics events tracked by the SDK.
-  <div class="features"><span class="feature">final</span></div>
-
-</dd>
-
         <dt id="cardLink" class="property">
   <span class="name"><a href="../sdk/IaSdk/cardLink.html">cardLink</a></span>
   <span class="signature">&#8594; <a href="../sdk/IaBaseCardLink-class.html">IaBaseCardLink</a></span>
@@ -122,6 +111,19 @@ method, for example <code>CLEAR_CART_ERROR</code> for <code>clearCart</code>. On
 </dt>
 <dd>
   Notifier object informing the client integration of SDK initialization state changes.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
+        <dt id="loggedAnalyticsEventListener" class="property">
+  <span class="name"><a href="../sdk/IaSdk/loggedAnalyticsEventListener.html">loggedAnalyticsEventListener</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/StreamController-class.html">StreamController</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../sdk/IaSdkLoggedAnalyticsEvent-class.html">IaSdkLoggedAnalyticsEvent</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Notifier object informing the client integration of analytics events the SDK logs for the host app,
+for example to forward them to the host app's own analytics.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -397,7 +399,8 @@ phone number and addresses.
 </dt>
 <dd>
   Returns <code>true</code> if the user has completed the prerequisites flow (legal documents, onboarding) and a valid
-pharmacy is selected, unless <a href="../sdk/IaPrerequisitesConfiguration/runApofinderIfNeeded.html">IaPrerequisitesConfiguration.runApofinderIfNeeded</a> is <code>false</code>.
+pharmacy is selected, so <a href="../sdk/IaSdk/launchPrerequisiteFlow.html">launchPrerequisiteFlow</a> would finish without showing a screen. Legal documents and
+onboarding only count when the prerequisites options passed to <a href="../sdk/IaSdk/initialize.html">initialize</a> run them.
   
 
 </dd>
@@ -520,6 +523,19 @@ returns its result once the user finished or cancelled it.
 
 </dd>
 
+        <dt id="resetAnalyticsConsent" class="callable">
+  <span class="name"><a href="../sdk/IaSdk/resetAnalyticsConsent.html">resetAnalyticsConsent</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Resets the user's analytics consent answer, so the prerequisites flow asks for it again.
+  
+
+</dd>
+
         <dt id="resetLegalDisclaimer" class="callable">
   <span class="name"><a href="../sdk/IaSdk/resetLegalDisclaimer.html">resetLegalDisclaimer</a></span><span class="signature">(<wbr>)
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
@@ -543,19 +559,6 @@ returns its result once the user finished or cancelled it.
 <dd>
   Resets the prerequisites state, so the SDK runs the prerequisites flow
 (legal documents, onboarding, pharmacy selection) again the next time it's required.
-  
-
-</dd>
-
-        <dt id="setAnalyticsConsent" class="callable">
-  <span class="name"><a href="../sdk/IaSdk/setAnalyticsConsent.html">setAnalyticsConsent</a></span><span class="signature">(<wbr>{<span class="parameter" id="setAnalyticsConsent-param-consent"><span>required</span> <span class="type-annotation"><a href="../sdk/IaSdkAnalyticsConsent.html">IaSdkAnalyticsConsent</a></span> <span class="parameter-name">consent</span></span>})
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Sets the user's consent for the SDK's analytics tracking.
   
 
 </dd>

@@ -64,45 +64,7 @@ events. Streams don't replay events that were sent before you started listening.
   print(cartState.totalAmountInCart);
 });
 </code></pre>
-<p>Available streams:</p>
-<table>
-<thead>
-<tr>
-<th>Stream</th>
-<th>Event</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>IaSdk.instance.initializationStateListener</code></td>
-<td>Initialization state changed</td>
-</tr>
-<tr>
-<td><code>IaSdk.instance.analyticsEventListener</code></td>
-<td>Analytics event tracked (Android only)</td>
-</tr>
-<tr>
-<td><code>IaSdk.instance.logMessageListener</code></td>
-<td>SDK log message, for debugging (iOS only)</td>
-</tr>
-<tr>
-<td><code>IaSdk.instance.ordering.orderingDidUpdateCartListener</code></td>
-<td>Cart updated</td>
-</tr>
-<tr>
-<td><code>IaSdk.instance.ordering.orderingDidFinishOrderListener</code></td>
-<td>Order finished</td>
-</tr>
-<tr>
-<td><code>IaSdk.instance.prescription.scannerCameraErrorListener</code></td>
-<td>Scanner camera error (iOS only)</td>
-</tr>
-<tr>
-<td><code>IaSdk.instance.cardLink.*Listener</code></td>
-<td>CardLink events, e.g. <code>eventListener</code> and <code>prescriptionsRedeemedListener</code></td>
-</tr>
-</tbody>
-</table>
+<p>All streams are listed in the <a href="Overview-topic.html">Public API Overview</a>.</p>
 <h2 id="example-of-overriding-default-behavior">Example of overriding default behavior</h2>
 <p><code>onSdkWillNavigateToTarget</code> is called when some overridable action is performed. Return <code>true</code> to let the SDK perform
 its default behavior, or <code>false</code> when your app handled it.</p>
@@ -163,11 +125,6 @@ away and do any slow work afterwards, or both your screen and the SDK's screen w
 <td>Shows the imprint from CMS</td>
 </tr>
 <tr>
-<td><code>hostAppPrivacyPolicy</code></td>
-<td>"Datenverarbeitung" footer button tapped</td>
-<td>Nothing</td>
-</tr>
-<tr>
 <td><code>start</code></td>
 <td>SDK wants to open the start screen (Android only)</td>
 <td>Shows the SDK start screen</td>
@@ -216,6 +173,26 @@ away and do any slow work afterwards, or both your screen and the SDK's screen w
 </tr>
 </tbody>
 </table>
+<h2 id="analytics">Analytics</h2>
+<p>The SDK sends no analytics anywhere itself. It logs events for the host app, which forwards them to its own analytics
+tool. Events are only logged when the client has analytics enabled in the SDK's CMS and the user accepted analytics,
+on the legal screen or the "Datenverarbeitung" screen. On Android they also need
+<code>IaSdkConfiguration.isAnalyticsEnabled</code>, which is on by default.</p>
+<p>Each event has a <code>name</code> from <code>IaSdkAnalyticsEventNames</code> and <code>parameters</code> keyed by <code>IaSdkAnalyticsParameterNames</code>.
+No price or order value is included. New events are added over time, so handle unknown names.</p>
+<pre class="language-dart"><code class="language-dart">IaSdk.instance.loggedAnalyticsEventListener.stream.listen((event) {
+  switch (event.name) {
+    case IaSdkAnalyticsEventNames.screenView:
+      final screenName = event.parameters[IaSdkAnalyticsParameterNames.screenName];
+      // Forward the screen view.
+    default:
+      // Forward event.name and event.parameters, or event.toJson().
+  }
+});
+</code></pre>
+<p>To ask the user again, clear their answer, so the legal screen shows the question the next time it runs:</p>
+<pre class="language-dart"><code class="language-dart">await IaSdk.instance.resetAnalyticsConsent();
+</code></pre>
 <h2 id="platform-differences">Platform differences</h2>
 <ul>
 <li><strong>Imprint:</strong> On Android, <code>imprint</code> is only reported when <code>IaSdkConfigurationFooter.isImprintHandledByHostApp</code> is
@@ -224,8 +201,9 @@ away and do any slow work afterwards, or both your screen and the SDK's screen w
 <code>transferPrescriptions</code> don't call <code>onSdkWillNavigateToTarget</code>.</li>
 <li><strong>Cart state:</strong> On Android, <code>orderingDidUpdateCartListener</code> only carries the counts (<code>totalProducts</code>,
 <code>totalPrescriptions</code>); on iOS it also carries the <code>products</code>.</li>
-<li><strong>Pharmacy changes:</strong> <code>onApofinderDidChangePharmacy</code> isn't called for Apofinder shown as a platform view. On Android
-it's only called for Apofinder opened with <code>launchApofinder</code>.</li>
+<li><strong>Analytics events:</strong> On Android, parameter values are always strings.</li>
+<li><strong>Pharmacy changes:</strong> On Android <code>onApofinderDidChangePharmacy</code> is only called for Apofinder opened with
+<code>launchApofinder</code> or shown with <code>IaApofinderScreen</code>, not for Apofinder the SDK opens itself.</li>
 </ul>
 </section>
 
@@ -254,9 +232,10 @@ it's only called for Apofinder opened with <code>launchApofinder</code>.</li>
   <span class="name "><a href="../sdk/IaSdk-class.html">IaSdk</a></span> 
     <span class="category initialization cp-0 linked" title="This is part of the Initialization topic."><a href="../topics/Initialization-topic.html">Initialization</a></span>
     <span class="category apofinder-screen cp-3 linked" title="This is part of the Apofinder Screen topic."><a href="../topics/ApofinderScreen-topic.html">Apofinder&nbsp;Screen</a></span>
-    <span class="category sdk-interaction cp-5 linked" title="This is part of the SDK Interaction topic."><a href="../topics/Interaction-topic.html">SDK&nbsp;Interaction</a></span>
-    <span class="category public-api-overview cp-6 linked" title="This is part of the Public API Overview topic."><a href="../topics/Overview-topic.html">Public&nbsp;API&nbsp;Overview</a></span>
-    <span class="category start-screen cp-11 linked" title="This is part of the Start Screen topic."><a href="../topics/StartScreen-topic.html">Start&nbsp;Screen</a></span>
+    <span class="category how-to-use-components cp-6 linked" title="This is part of the How to use components topic."><a href="../topics/HowToUseComponents-topic.html">How&nbsp;to&nbsp;use&nbsp;components</a></span>
+    <span class="category sdk-interaction cp-7 linked" title="This is part of the SDK Interaction topic."><a href="../topics/Interaction-topic.html">SDK&nbsp;Interaction</a></span>
+    <span class="category public-api-overview cp-8 linked" title="This is part of the Public API Overview topic."><a href="../topics/Overview-topic.html">Public&nbsp;API&nbsp;Overview</a></span>
+    <span class="category start-screen cp-14 linked" title="This is part of the Start Screen topic."><a href="../topics/StartScreen-topic.html">Start&nbsp;Screen</a></span>
 
 </dt>
 <dd>
@@ -276,7 +255,7 @@ it's only called for Apofinder opened with <code>launchApofinder</code>.</li>
     <dl>
       <dt id="IaSdkNavigationTarget">
   <span class="name "><a href="../sdk/IaSdkNavigationTarget.html">IaSdkNavigationTarget</a></span> 
-    <span class="category sdk-interaction cp-5 linked" title="This is part of the SDK Interaction topic."><a href="../topics/Interaction-topic.html">SDK&nbsp;Interaction</a></span>
+    <span class="category sdk-interaction cp-7 linked" title="This is part of the SDK Interaction topic."><a href="../topics/Interaction-topic.html">SDK&nbsp;Interaction</a></span>
 
 </dt>
 <dd>
@@ -315,6 +294,9 @@ it's only called for Apofinder opened with <code>launchApofinder</code>.</li>
         <li><a href="../topics/PharmacyScreen-topic.html">Pharmacy&nbsp;Screen</a></li>
         <li><a href="../topics/RedeemPrescriptionScreen-topic.html">Redeem&nbsp;Prescription&nbsp;Screen</a></li>
         <li><a href="../topics/PrescriptionScannerScreen-topic.html">Prescription&nbsp;Scanner&nbsp;Screen</a></li>
+        <li><a href="../topics/HowToUseComponents-topic.html">How&nbsp;to&nbsp;use&nbsp;components</a></li>
+        <li><a href="../topics/ProductGrid-topic.html">IaProductGrid</a></li>
+        <li><a href="../topics/CartButton-topic.html">IaCartButton</a></li>
       <li class="section-title">Libraries</li>
       <li><a href="../sdk/">sdk</a></li>
 </ol>

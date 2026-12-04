@@ -62,7 +62,9 @@
       </section>
       
 <section class="desc markdown">
-  <p>Whether the host app supports Liquid Glass.</p>
+  <p>Whether the host app supports Liquid Glass. Defaults to <code>true</code>.</p>
+<p>Set it to <code>false</code> only if the iOS app is built with the iOS 26 SDK and runs in Liquid Glass compatibility mode
+(<code>UIDesignRequiresCompatibility</code> is <code>true</code>). Apps built with the iOS 27 SDK or later always use Liquid Glass.</p>
 <p>Only supported on iOS. Ignored on Android.</p>
 </section>
 

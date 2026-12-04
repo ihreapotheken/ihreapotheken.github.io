@@ -48,8 +48,8 @@
   <p>SDK screens can be shown in two ways:</p>
 <ul>
 <li><strong>Launch methods (recommended):</strong> the SDK opens the screen on top of your app and takes care of its navigation.</li>
-<li><strong>Platform views:</strong> you put the screen into your own UI with the <code>IaSdkPlatformView</code> widget, and push, present or
-embed it yourself (e.g. in a tab bar).</li>
+<li><strong>Screen widgets (platform views):</strong> you put the screen into your own UI with its widget, such as <code>IaCartScreen</code>,
+and push, present or embed it yourself (e.g. in a tab bar).</li>
 </ul>
 <p><strong>IMPORTANT:</strong> Before doing any of this, make sure that <code>initialize</code> has completed. See
 <a href="Initialization-topic.html">Initialization</a>.</p>
@@ -66,100 +66,23 @@ await IaSdk.instance.overTheCounter.launchProductSearchRoute();
 // Cart, from ia_ordering.
 await IaSdk.instance.ordering.launchCartScreen();
 </code></pre>
-<p>Available launch methods:</p>
-<table>
-<thead>
-<tr>
-<th>Method</th>
-<th>Package</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>IaSdk.instance.launchStartRoute()</code></td>
-<td><code>appsdk_v2_flutter_plugin</code></td>
-</tr>
-<tr>
-<td><code>IaSdk.instance.launchApofinder()</code></td>
-<td><code>appsdk_v2_flutter_plugin</code></td>
-</tr>
-<tr>
-<td><code>IaSdk.instance.overTheCounter.launchProductSearchRoute()</code></td>
-<td><code>ia_over_the_counter</code></td>
-</tr>
-<tr>
-<td><code>IaSdk.instance.ordering.launchCartScreen()</code></td>
-<td><code>ia_ordering</code></td>
-</tr>
-<tr>
-<td><code>IaSdk.instance.pharmacy.launchPharmacyDetails()</code></td>
-<td><code>ia_pharmacy</code></td>
-</tr>
-<tr>
-<td><code>IaSdk.instance.prescription.launchRedeemPrescriptionScreen()</code></td>
-<td><code>ia_prescription</code></td>
-</tr>
-<tr>
-<td><code>IaSdk.instance.prescription.launchPrescriptionScanner(type)</code> (iOS only)</td>
-<td><code>ia_prescription</code></td>
-</tr>
-<tr>
-<td><code>IaSdk.instance.cardLink.launch(...)</code></td>
-<td><code>ia_cardlink</code></td>
-</tr>
-</tbody>
-</table>
+<p>All launch methods are listed in the <a href="Overview-topic.html">Public API Overview</a>.</p>
 <p>The SDK handles the navigation of launched screens, including closing them. To close all SDK screens from your code,
 call <code>IaSdk.instance.finishAllActivities()</code>.</p>
-<h2 id="platform-views">Platform views</h2>
-<p>Use <code>IaSdkPlatformView</code> when you need to control how the screen is shown: push it to your navigation, present it
-yourself, or embed it into your UI. The screen is identified by <code>viewId</code>:</p>
-<table>
-<thead>
-<tr>
-<th><code>viewId</code></th>
-<th>Screen</th>
-<th>Package</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>startScreen</code></td>
-<td>Start screen</td>
-<td><code>appsdk_v2_flutter_plugin</code></td>
-</tr>
-<tr>
-<td><code>apofinderScreen</code></td>
-<td>Apofinder</td>
-<td><code>appsdk_v2_flutter_plugin</code></td>
-</tr>
-<tr>
-<td><code>searchScreen</code></td>
-<td>Product search</td>
-<td><code>ia_over_the_counter</code></td>
-</tr>
-<tr>
-<td><code>cartScreen</code></td>
-<td>Cart</td>
-<td><code>ia_ordering</code></td>
-</tr>
-<tr>
-<td><code>pharmacyScreen</code></td>
-<td>Pharmacy details</td>
-<td><code>ia_pharmacy</code></td>
-</tr>
-<tr>
-<td><code>redeemPrescription</code></td>
-<td>Redeem prescription</td>
-<td><code>ia_prescription</code></td>
-</tr>
-</tbody>
-</table>
-<p>Screens fill the space you give them, so always set <code>selfSizing: false</code>.</p>
-<p>You can specify <code>embedStyle</code> (iOS only), this determines if the SDK screen shows a back button
+<h2 id="screen-widgets">Screen widgets</h2>
+<p>Use a screen widget when you need to control how the screen is shown: push it to your navigation, present it
+yourself, or embed it into your UI. Each package exports the widgets of its screens, e.g. <code>IaCartScreen</code> from
+<code>ia_ordering</code>. All screen widgets are listed in the <a href="Overview-topic.html">Public API Overview</a>.</p>
+<p>Screens fill the space you give them, so give them bounded constraints, e.g. as the body of a <code>Scaffold</code>. Each screen
+is a native platform view; the widgets build on <code>IaSdkPlatformView</code>, which you can also use directly with the screen's
+<code>viewId</code> (e.g. <code>cartScreen</code>).</p>
+<p>You can specify <code>embedStyle</code>, this determines if the SDK screen shows a back button
 (<code>IaSdkScreenEmbedStyle.navigation</code>), a close button (<code>IaSdkScreenEmbedStyle.presentation</code>) or no button (<code>null</code>) in
 its navigation. When the user taps that button, <code>onDismiss</code> is called. Note that <code>embedStyle</code> doesn't actually push,
-present or embed, you are responsible for that, as with any other widget.</p>
+present or embed, you are responsible for that, as with any other widget. The SDK reads <code>embedStyle</code> and the other
+options once, when it creates the screen.</p>
+<p>When the module of a screen isn't registered, or your backend configuration doesn't include its feature, the SDK
+shows a screen saying that the feature isn't available.</p>
 <h3 id="embed">Embed</h3>
 <pre class="language-dart"><code class="language-dart">class ExampleTabs extends StatefulWidget {
   const ExampleTabs({super.key});
@@ -177,8 +100,8 @@ class _ExampleTabsState extends State&lt;ExampleTabs&gt; {
       body: IndexedStack(
         index: _selectedIndex,
         children: const [
-          IaSdkPlatformView(viewId: 'searchScreen', selfSizing: false),
-          IaSdkPlatformView(viewId: 'cartScreen', selfSizing: false),
+          IaProductSearchScreen(),
+          IaCartScreen(),
         ],
       ),
       bottomNavigationBar: NavigationBar(
@@ -197,9 +120,7 @@ class _ExampleTabsState extends State&lt;ExampleTabs&gt; {
 <pre class="language-dart"><code class="language-dart">Navigator.of(context).push(
   MaterialPageRoute&lt;void&gt;(
     builder: (context) =&gt; Scaffold(
-      body: IaSdkPlatformView(
-        viewId: 'searchScreen',
-        selfSizing: false,
+      body: IaProductSearchScreen(
         embedStyle: IaSdkScreenEmbedStyle.navigation,
         onDismiss: () =&gt; Navigator.of(context).pop(),
       ),
@@ -212,9 +133,7 @@ class _ExampleTabsState extends State&lt;ExampleTabs&gt; {
   MaterialPageRoute&lt;void&gt;(
     fullscreenDialog: true,
     builder: (context) =&gt; Scaffold(
-      body: IaSdkPlatformView(
-        viewId: 'searchScreen',
-        selfSizing: false,
+      body: IaProductSearchScreen(
         embedStyle: IaSdkScreenEmbedStyle.presentation,
         onDismiss: () =&gt; Navigator.of(context).pop(),
       ),
@@ -224,8 +143,14 @@ class _ExampleTabsState extends State&lt;ExampleTabs&gt; {
 </code></pre>
 <h2 id="platform-differences">Platform differences</h2>
 <ul>
-<li><strong><code>embedStyle</code> and <code>onDismiss</code>:</strong> Only used on iOS. On Android the screen shows no back or close button, and the
-system back action closes the route.</li>
+<li><strong>Close button:</strong> The Android SDK has no close button, so <code>IaSdkScreenEmbedStyle.presentation</code> shows a back button
+there.</li>
+<li><strong><code>onDismiss</code>:</strong> On Android the SDK also asks to close the screen when its flow ends in another way, for example when
+the user goes back from the first screen of the flow, also without an <code>embedStyle</code>. The system back action closes
+the route as for any other one.</li>
+<li><strong>Activity:</strong> On Android the app's activity must be a <code>ComponentActivity</code>, such as <code>FlutterFragmentActivity</code>.</li>
+<li><strong>Options:</strong> <code>IaApofinderScreen(isCancellable:)</code> and <code>IaProductSearchScreen(focusesOnAppear:)</code> are only used on iOS,
+as for the launch methods.</li>
 <li><strong>Scanners:</strong> The prescription scanners can't be shown as platform views. On iOS use <code>launchPrescriptionScanner</code>, on
 Android open them from the redeem prescription screen.</li>
 </ul>
@@ -236,12 +161,41 @@ Android open them from the redeem prescription screen.</li>
   <section class="summary offset-anchor" id="classes">
     <h2>Classes</h2>
     <dl>
+      <dt id="IaApofinderScreen">
+  <span class="name "><a href="../sdk/IaApofinderScreen-class.html">IaApofinderScreen</a></span> 
+    <span class="category presentation cp-1 linked" title="This is part of the Presentation topic."><a href="../topics/Presentation-topic.html">Presentation</a></span>
+    <span class="category apofinder-screen cp-3 linked" title="This is part of the Apofinder Screen topic."><a href="../topics/ApofinderScreen-topic.html">Apofinder&nbsp;Screen</a></span>
+
+</dt>
+<dd>
+  The Apofinder (pharmacy finder) screen, embedded in the host's UI. See <a href="../sdk/IaSdkScreenView-class.html">IaSdkScreenView</a>.
+</dd>
+
       <dt id="IaSdkPlatformView">
   <span class="name "><a href="../sdk/IaSdkPlatformView-class.html">IaSdkPlatformView</a></span> 
 
 </dt>
 <dd>
-  Inline platform view widget that hosts a native SDK component.
+  Inline platform view widget that hosts a native SDK screen or component.
+</dd>
+
+      <dt id="IaSdkScreenView">
+  <span class="name "><a href="../sdk/IaSdkScreenView-class.html">IaSdkScreenView</a></span> 
+
+</dt>
+<dd>
+  Base class of the widgets that embed an SDK screen in the host's UI, such as <code>IaStartScreen</code> or <code>IaCartScreen</code>.
+Each package exports the widgets of its screens.
+</dd>
+
+      <dt id="IaStartScreen">
+  <span class="name "><a href="../sdk/IaStartScreen-class.html">IaStartScreen</a></span> 
+    <span class="category presentation cp-1 linked" title="This is part of the Presentation topic."><a href="../topics/Presentation-topic.html">Presentation</a></span>
+    <span class="category start-screen cp-14 linked" title="This is part of the Start Screen topic."><a href="../topics/StartScreen-topic.html">Start&nbsp;Screen</a></span>
+
+</dt>
+<dd>
+  The start screen, embedded in the host's UI. See <a href="../sdk/IaSdkScreenView-class.html">IaSdkScreenView</a>.
 </dd>
 
     </dl>
@@ -260,7 +214,7 @@ Android open them from the redeem prescription screen.</li>
 
 </dt>
 <dd>
-  How an SDK screen embedded with <a href="../sdk/IaSdkPlatformView-class.html">IaSdkPlatformView</a> is shown by the host, which decides the button the SDK puts in
+  How an SDK screen embedded with <a href="../sdk/IaSdkScreenView-class.html">IaSdkScreenView</a> is shown by the host, which decides the button the SDK puts in
 its navigation bar.
 </dd>
 
@@ -296,6 +250,9 @@ its navigation bar.
         <li><a href="../topics/PharmacyScreen-topic.html">Pharmacy&nbsp;Screen</a></li>
         <li><a href="../topics/RedeemPrescriptionScreen-topic.html">Redeem&nbsp;Prescription&nbsp;Screen</a></li>
         <li><a href="../topics/PrescriptionScannerScreen-topic.html">Prescription&nbsp;Scanner&nbsp;Screen</a></li>
+        <li><a href="../topics/HowToUseComponents-topic.html">How&nbsp;to&nbsp;use&nbsp;components</a></li>
+        <li><a href="../topics/ProductGrid-topic.html">IaProductGrid</a></li>
+        <li><a href="../topics/CartButton-topic.html">IaCartButton</a></li>
       <li class="section-title">Libraries</li>
       <li><a href="../sdk/">sdk</a></li>
 </ol>
@@ -306,7 +263,10 @@ its navigation bar.
   <ol>
 
     <li class="section-title"><a href="../topics/Presentation-topic.html#classes">Classes</a></li>
+      <li><a href="../sdk/IaApofinderScreen-class.html">IaApofinderScreen</a></li>
       <li><a href="../sdk/IaSdkPlatformView-class.html">IaSdkPlatformView</a></li>
+      <li><a href="../sdk/IaSdkScreenView-class.html">IaSdkScreenView</a></li>
+      <li><a href="../sdk/IaStartScreen-class.html">IaStartScreen</a></li>
 
     <li class="section-title"><a href="../topics/Presentation-topic.html#enums">Enums</a></li>
       <li><a href="../sdk/IaSdkScreenEmbedStyle.html">IaSdkScreenEmbedStyle</a></li>

@@ -63,9 +63,12 @@
     
 <section class="desc markdown">
   <p>Returns <code>true</code> if the user has completed the prerequisites flow (legal documents, onboarding) and a valid
-pharmacy is selected, unless <a href="../../sdk/IaPrerequisitesConfiguration/runApofinderIfNeeded.html">IaPrerequisitesConfiguration.runApofinderIfNeeded</a> is <code>false</code>.</p>
+pharmacy is selected, so <a href="../../sdk/IaSdk/launchPrerequisiteFlow.html">launchPrerequisiteFlow</a> would finish without showing a screen. Legal documents and
+onboarding only count when the prerequisites options passed to <a href="../../sdk/IaSdk/initialize.html">initialize</a> run them.</p>
 <p>Call it after <a href="../../sdk/IaSdk/initialize.html">initialize</a>; before that the call fails.</p>
-<p>Note: Only supported on Android.</p>
+<p>Note: On Android the pharmacy isn't needed when <a href="../../sdk/IaPrerequisitesConfiguration/runApofinderIfNeeded.html">IaPrerequisitesConfiguration.runApofinderIfNeeded</a> is <code>false</code>,
+and counts as selected when it can't be loaded, for example without network. On iOS it's always needed, and
+the call fails when it can't be loaded.</p>
 </section>
 
 

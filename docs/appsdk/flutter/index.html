@@ -63,7 +63,7 @@
 <li><a href="https://docs.flutter.dev/get-started/install">Flutter SDK</a> 3.30.0 and up</li>
 <li><a href="https://dart.dev/get-dart">Dart SDK</a> 3.10.0 and up</li>
 <li><a href="https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-app-developers">Swift Package Manager</a> Flutter SDK Support</li>
-<li><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">Github Token</a> for native library access</li>
+<li><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">Github Token</a> for Android native library access. Not needed for iOS, the iOS SDK repository is public.</li>
 </ul>
 <h2 id="2-platform-support">2. Platform Support</h2>
 <hr>
@@ -74,21 +74,39 @@
 <li>Target SDK Version: <code>36</code></li>
 <li>Kotlin <code>2.1.0</code></li>
 <li>Gradle <code>8.12.3</code></li>
-<li>The inline components (<code>IaCartButton</code>, <code>IaProductGrid</code>) need the app's activity to be a <code>ComponentActivity</code>, such as
-<code>FlutterFragmentActivity</code>.</li>
+<li>The inline components (<code>IaCartButton</code>, <code>IaProductGrid</code>) and the screen widgets (e.g. <code>IaCartScreen</code>) need the app's
+activity to be a <code>ComponentActivity</code>, such as <code>FlutterFragmentActivity</code>.</li>
 </ul>
 <h3 id="ios">iOS</h3>
 <ul>
 <li>Minimum iOS Version: <code>15</code></li>
-<li>Xcode: <code>16.0</code></li>
-<li>Swift <code>5.9</code></li>
+<li>Xcode: <code>26.2</code></li>
 </ul>
 <h2 id="3-client-setup">3. Client Setup</h2>
 <hr>
 <p>For official reference, please see
 <a href="https://docs.flutter.dev/packages-and-plugins/using-packages">the Flutter SDK documentation</a>
 on using Flutter plugins.</p>
-<h3 id="31-add-the-dependencies-to-the-pubspecyaml-file">3.1. Add the dependencies to the <code>pubspec.yaml</code> file</h3>
+<h3 id="31-choose-the-ios-dependency-manager">3.1. Choose the iOS dependency manager</h3>
+<p>The plugin and the iOS SDK support both Swift Package Manager (SPM) and CocoaPods.</p>
+<div class="markdown-alert markdown-alert-important">
+<p class="markdown-alert-title">Important</p>
+<p><strong>Swift Package Manager is the preferred way.</strong> Use CocoaPods only if your project can't use SPM yet.</p>
+</div>
+<h4 id="swift-package-manager-recommended">Swift Package Manager (recommended)</h4>
+<p>Enable Flutter's SPM support:</p>
+<pre class="language-bash"><code class="language-bash">flutter config --enable-swift-package-manager
+</code></pre>
+<p>The next <code>flutter run</code> or <code>flutter build ios</code> adds the plugin, with the iOS SDK packages it depends on, to the Runner
+project as Swift packages. Plugins in your app that don't support SPM yet keep using CocoaPods. For details, see
+<a href="https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-app-developers">Swift Package Manager for app developers</a>.</p>
+<h4 id="cocoapods">CocoaPods</h4>
+<p>With SPM support disabled, Flutter installs the plugins with CocoaPods. The iOS SDK pods are hosted in their own spec
+repository, so add it with the CocoaPods CDN at the top of <code>ios/Podfile</code>:</p>
+<pre class="language-ruby"><code class="language-ruby">source 'https://cdn.cocoapods.org/'
+source 'https://github.com/ihreapotheken/IA-SDK-iOS/'
+</code></pre>
+<h3 id="32-add-the-dependencies-to-the-pubspecyaml-file">3.2. Add the dependencies to the <code>pubspec.yaml</code> file</h3>
 <p>Add the core package, <code>appsdk_v2_flutter_plugin</code>, and the module packages you need. All packages are fetched from GitHub;
 the modules live in the <a href="https://github.com/ihreapotheken/IA-SDK-Flutter/tree/main/modules">modules</a> directory.</p>
 <div class="markdown-alert markdown-alert-important">
@@ -143,65 +161,9 @@ dependencies:
       ref: main
       path: modules/ia_cardlink
 </code></pre>
-<h3 id="32-ios-permissions">3.2. iOS Permissions</h3>
-<p>Add the following keys to your <code>Info.plist</code> file based on the modules you use:</p>
-<pre class="language-xml"><code class="language-xml">&lt;!-- Location permission - required for Apofinder (pharmacy finder) module --&gt;
-&lt;key&gt;NSLocationWhenInUseUsageDescription&lt;/key&gt;
-&lt;string&gt;Used to show pharmacies nearby.&lt;/string&gt;
-
-&lt;!-- Camera permission - required for Prescription (RX) module --&gt;
-&lt;key&gt;NSCameraUsageDescription&lt;/key&gt;
-&lt;string&gt;Camera access is needed for prescription upload.&lt;/string&gt;
-
-&lt;!-- NFC permission - required for CardLink module --&gt;
-&lt;key&gt;NFCReaderUsageDescription&lt;/key&gt;
-&lt;string&gt;NFC is used to read your health insurance card for prescription redemption.&lt;/string&gt;
-&lt;key&gt;com.apple.developer.nfc.readersession.iso7816.select-identifiers&lt;/key&gt;
-&lt;array&gt;
-    &lt;string&gt;D2760001448000&lt;/string&gt;
-    &lt;string&gt;D27600014601&lt;/string&gt;
-    &lt;string&gt;D27600014606&lt;/string&gt;
-    &lt;string&gt;D27600000102&lt;/string&gt;
-    &lt;string&gt;A000000167455349474E&lt;/string&gt;
-    &lt;string&gt;D27600006601&lt;/string&gt;
-    &lt;string&gt;D27600014602&lt;/string&gt;
-    &lt;string&gt;E828BD080FA000000167455349474E&lt;/string&gt;
-    &lt;string&gt;E828BD080FD27600006601&lt;/string&gt;
-    &lt;string&gt;D27600014603&lt;/string&gt;
-&lt;/array&gt;
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>Permission</th>
-<th>Key</th>
-<th>Required For</th>
-<th>Purpose</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Location (When In Use)</td>
-<td><code>NSLocationWhenInUseUsageDescription</code></td>
-<td>Apofinder module</td>
-<td>Find nearby pharmacies and get directions</td>
-</tr>
-<tr>
-<td>Camera</td>
-<td><code>NSCameraUsageDescription</code></td>
-<td>Prescription (RX) module</td>
-<td>Scan and upload prescriptions via camera</td>
-</tr>
-<tr>
-<td>NFC</td>
-<td><code>NFCReaderUsageDescription</code></td>
-<td>CardLink module</td>
-<td>Read health insurance cards via NFC for prescription redemption</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Note:</strong> The <code>com.apple.developer.nfc.readersession.iso7816.select-identifiers</code> key with the listed AIDs is required for CardLink to communicate with German health insurance cards (eGK) and related secure messaging protocols.</p>
-<h3 id="33-plugin-usage">3.3. Plugin usage</h3>
+<h3 id="33-ios-project-setup">3.3. iOS Project Setup</h3>
+<p>See <a href="https://github.com/ihreapotheken/IA-SDK-iOS/blob/main/Docs/iOSProjectSetup.md">iOS Project Setup</a>.</p>
+<h3 id="34-plugin-usage">3.4. Plugin usage</h3>
 <ol>
 <li>
 <p><strong>Set the app identifier</strong><br>
@@ -282,7 +244,11 @@ Next, enter your API key, client ID and other options you might need in <code>Ia
 <a href="topics/ProductSearchScreen-topic.html">Product Search Screen</a><br>
 <a href="topics/PrescriptionScannerScreen-topic.html">Prescription Scanner Screen</a><br>
 <a href="topics/RedeemPrescriptionScreen-topic.html">Redeem Prescription Screen</a></p>
-<h2 id="6-example-projects">6. Example projects</h2>
+<h2 id="6-components">6. Components</h2>
+<p><a href="topics/HowToUseComponents-topic.html">How to use components</a><br>
+<a href="topics/ProductGrid-topic.html">IaProductGrid</a><br>
+<a href="topics/CartButton-topic.html">IaCartButton</a></p>
+<h2 id="7-example-projects">7. Example projects</h2>
 <p>The <a href="https://github.com/ihreapotheken/IA-SDK-Flutter/tree/main/example">example app</a> has two flavors:</p>
 <ul>
 <li><strong>demo</strong> (default): Internal demo app, used for testing all features of the plugin.</li>
@@ -290,7 +256,7 @@ Next, enter your API key, client ID and other options you might need in <code>Ia
 from a single screen.</li>
 </ul>
 <p>To run them with your own API key, Client ID and app identifier, see <a href="https://github.com/ihreapotheken/IA-SDK-Flutter/blob/main/example/README.md#environment-setup">Environment Setup</a> in the example app README.</p>
-<h2 id="7-legal">7. Legal</h2>
+<h2 id="8-legal">8. Legal</h2>
 <p>Legal documents, the same for all platforms:</p>
 <ul>
 <li><a href="https://github.com/ihreapotheken/IA-SDK-Flutter/blob/main/legal/Legal_Musterformulierungen.docx">Legal Musterformulierungen</a></li>
@@ -302,10 +268,10 @@ from a single screen.</li>
 <li><a href="https://github.com/ihreapotheken/IA-SDK-iOS/blob/main/licenses.html">iOS SDK</a></li>
 <li><a href="https://github.com/ihreapotheken/IA-SDK-Android/blob/main/app/licenses/licenses.html">Android SDK</a></li>
 </ul>
-<h2 id="8-usage-and-testing-faq">8. Usage and Testing FAQ</h2>
+<h2 id="9-usage-and-testing-faq">9. Usage and Testing FAQ</h2>
 <p>For information on server environments, testing credentials, access requirements, and bug reporting guidelines,
 see the <a href="https://ihreapotheken.github.io/docs/appsdk/common/usage-and-testing">Usage and Testing documentation</a>.</p>
-<h2 id="9-demo-app-deployment-internal">9. Demo App Deployment (Internal)</h2>
+<h2 id="10-demo-app-deployment-internal">10. Demo App Deployment (Internal)</h2>
 <hr>
 <p>The example app is distributed to testers through Firebase App Distribution (Android) and TestFlight (iOS), by the
 deploy scripts or the <a href="https://github.com/ihreapotheken/IA-SDK-Flutter/blob/main/.github/workflows/demo_app_deploy.yml">Demo App Deploy</a> workflow:</p>
@@ -343,6 +309,16 @@ IA_FLAVOR=singleEntryPoint IA_SERVER_ENV=production sh ./scripts/deploy-demo-ios
 launcher name tells them apart.</p>
 <p>On GitHub, run the Demo App Deploy workflow and choose the platform and the flavor. A pushed tag deploys the <code>demo</code>
 flavor to both platforms.</p>
+<h2 id="11-api-reference-deployment-internal">11. API Reference Deployment (Internal)</h2>
+<hr>
+<p>The <a href="https://ihreapotheken.github.io/docs/appsdk/flutter">API reference</a> is generated with <code>dart doc</code>. It includes the
+guides in <a href="https://github.com/ihreapotheken/IA-SDK-Flutter/tree/main/docs">docs</a> as topics, see <a href="https://github.com/ihreapotheken/IA-SDK-Flutter/blob/main/dartdoc_options.yaml">dartdoc_options.yaml</a>. To generate it into <code>doc/api</code>:</p>
+<pre class="language-bash"><code class="language-bash">bash ./scripts/generate-docs.sh
+</code></pre>
+<p>A pushed tag generates it and publishes it to
+<a href="https://github.com/ihreapotheken/ihreapotheken.github.io">ihreapotheken.github.io</a>, by the
+<a href="https://github.com/ihreapotheken/IA-SDK-Flutter/blob/main/.github/workflows/publish_docs.yml">Publish Docs</a> workflow. It can also be run on GitHub, to publish the docs of any
+branch.</p>
 <hr>
 <p>For further information, please see the
 <a href="https://ihreapotheken.github.io/docs/appsdk/flutter">API reference</a>
@@ -389,6 +365,9 @@ and <a href="https://ihreapotheken.github.io/docs/appsdk/common/usage-and-testin
         <li><a href="topics/PharmacyScreen-topic.html">Pharmacy&nbsp;Screen</a></li>
         <li><a href="topics/RedeemPrescriptionScreen-topic.html">Redeem&nbsp;Prescription&nbsp;Screen</a></li>
         <li><a href="topics/PrescriptionScannerScreen-topic.html">Prescription&nbsp;Scanner&nbsp;Screen</a></li>
+        <li><a href="topics/HowToUseComponents-topic.html">How&nbsp;to&nbsp;use&nbsp;components</a></li>
+        <li><a href="topics/ProductGrid-topic.html">IaProductGrid</a></li>
+        <li><a href="topics/CartButton-topic.html">IaCartButton</a></li>
       <li class="section-title">Libraries</li>
       <li><a href="sdk/">sdk</a></li>
 </ol>

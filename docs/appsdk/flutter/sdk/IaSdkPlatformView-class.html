@@ -54,9 +54,12 @@
 
     
 <section class="desc markdown">
-  <p>Inline platform view widget that hosts a native SDK component.</p>
-<p>Used by the per-component widget classes (e.g. <code>IaCartButton</code>,
-<code>IaProductGrid</code>) exported by each module.</p>
+  <p>Inline platform view widget that hosts a native SDK screen or component.</p>
+<p>The screen widgets (subclasses of <a href="../sdk/IaSdkScreenView-class.html">IaSdkScreenView</a>, e.g. <code>IaStartScreen</code>) and the component widgets (e.g.
+<code>IaCartButton</code>, <code>IaProductGrid</code>) exported by each package build on it. Prefer them, they name the screen or
+component with a type instead of a <a href="../sdk/IaSdkPlatformView/viewId.html">viewId</a> string.</p>
+<p>In lazy lists, page views and tab views the native view is kept alive while it's scrolled out of view, as
+recreating it stalls scrolling and reloads its data.</p>
 </section>
 
 
@@ -123,8 +126,7 @@
 
 </dt>
 <dd>
-  How the host shows this SDK screen, see <a href="../sdk/IaSdkScreenEmbedStyle.html">IaSdkScreenEmbedStyle</a>. When <code>null</code>, the SDK shows no back or close
-button.
+  See <a href="../sdk/IaSdkScreenView/embedStyle.html">IaSdkScreenView.embedStyle</a>.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -160,9 +162,7 @@ button.
 
 </dt>
 <dd>
-  Called when the user taps the SDK's back or close button, shown because of <a href="../sdk/IaSdkPlatformView/embedStyle.html">embedStyle</a>, and when the user selects
-a pharmacy in the Apofinder screen. The SDK doesn't close the screen itself, the host does, typically with
-<code>Navigator.of(context).pop()</code>.
+  See <a href="../sdk/IaSdkScreenView/onDismiss.html">IaSdkScreenView.onDismiss</a>.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
